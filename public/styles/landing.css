@@ -1,0 +1,494 @@
+/*─────────────────────────────────────────────────────────────────────────
+  Yukon Inspirations - Main Stylesheet
+  * Consolidated and aligned with brand guide
+  * Colors & fonts defined as variables for easy maintenance
+──────────────────────────────────────────────────────────────────────────*/
+
+/*─────────────────── 1. Root & Base Styles ───────────────────*/
+:root {
+    /* Brand Colors */
+    --c-green: #556052;
+    --c-blue: #7A9EAB;
+    --c-stone: #A9A7A0;
+    --c-rust: #C2765E;
+    --c-cream: #EFEAE3;
+    --c-dark: #2F2F2F;
+
+    /* Fonts (ensure these are linked in your HTML) */
+    --f-serif: 'Merriweather', serif;
+    --f-sans: 'Source Sans Pro', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--f-sans);
+    background-color: var(--c-cream); /* Using cream for a warmer base */
+    color: var(--c-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/*─────────────────── 2. Header & Navigation ───────────────────*/
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: background-color 0.4s ease, padding 0.4s ease;
+    padding: 10px 0;
+}
+
+.header.scrolled {
+    background-color: rgba(85, 96, 82, 0.9); /* var(--c-green) with opacity */
+    backdrop-filter: blur(10px);
+    padding: 5px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    padding: 0 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 5px 0; /* Creates vertical space for the image */
+}
+
+.logo img {
+    max-height: 100%; /* Image will fill the padded space */
+    width: auto;
+    transition: max-height 0.4s ease;
+    margin-left: -60px;
+
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+}
+
+.nav-list li {
+    margin-left: 2.5rem;
+}
+
+.nav-list a {
+    color: var(--c-cream);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--c-rust); /* Accent color for underline */
+    transition: width 0.3s ease;
+}
+
+.nav-list a:hover {
+    color: var(--c-cream);
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+/*─────────────────── 3. Hamburger Menu ───────────────────*/
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.nav-toggle span {
+    display: block;
+    height: 2px;
+    background: var(--c-cream); /* Use brand color */
+    border-radius: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+.nav-toggle.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/*─────────────────── 4. Hero Section ───────────────────*/
+.hero {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 220px 0 120px;
+    text-align: center;
+    color: var(--c-cream);
+}
+
+.hero .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(47, 47, 47, 0.5); /* var(--c-dark) with opacity */
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-inner h1 {
+    font-family: var(--f-serif); /* Primary Serif Font */
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+}
+
+.btn {
+    display: inline-block;
+    background: transparent;
+    color: var(--c-cream);
+    padding: 12px 28px;
+    text-decoration: none;
+    border: 1px solid var(--c-cream);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+    border-radius: 2px;
+}
+
+.btn:hover {
+    background: var(--c-cream);
+    color: var(--c-green);
+    transform: translateY(-2px);
+}
+
+/*─────────────────── 5. Gallery Section ───────────────────*/
+.gallery {
+    padding: 80px 0;
+    background: var(--c-cream);
+}
+
+.gallery-intro {
+    text-align: center;
+    margin: 0 auto 4rem;
+    max-width: 800px;
+}
+
+.gallery-intro p {
+    font-family: var(--f-serif); /* Primary Serif Font */
+    font-size: 2.2rem;
+    font-style: italic;
+    color: var(--c-green);
+    line-height: 1.4;
+}
+
+.gallery-grid {
+    display: block;
+    column-count: 4;
+    column-gap: 1.5rem;
+}
+
+.gallery-item {
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/*─────────────────── 6. Lightbox ───────────────────*/
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(47, 47, 47, 0.9); /* var(--c-dark) with more opacity */
+    justify-content: center;
+    align-items: center;
+    z-index: 1002;
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 85vh;
+}
+
+.lightbox .close,
+.lightbox .prev,
+.lightbox .next {
+    position: absolute;
+    color: var(--c-cream);
+    font-size: 2.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+.lightbox .close:hover,
+.lightbox .prev:hover,
+.lightbox .next:hover {
+    color: var(--c-stone);
+}
+
+.lightbox .close   { top: 20px; right: 30px; }
+.lightbox .prev,
+.lightbox .next    { top: 50%; transform: translateY(-50%); }
+.lightbox .prev    { left: 30px; }
+.lightbox .next    { right: 30px; }
+
+/*─────────────────── 7. Footer & Back to Top ───────────────────*/
+.footer {
+    position: relative;
+    background: var(--c-green);  /* Use brand green */
+    color: var(--c-cream);       /* Use brand cream for text */
+    padding: 60px 0 40px;
+    border-top: 1px solid rgba(239, 234, 227, 0.2); /* Use cream with opacity */
+}
+
+.footer .container {
+    width: 100%;
+    max-width: none;
+    padding: 0 20px;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    text-align: center;
+}
+
+.footer-brand {
+    flex: 1 1 200px;
+}
+
+.footer-logo {
+    height: 80px;
+    margin-bottom: 0.5rem;
+}
+
+.footer-owner {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.footer-contact {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.footer-contact a {
+    color: var(--c-cream); /* Use brand cream */
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s; /* Changed from opacity to color */
+}
+
+.footer-contact a:hover {
+    color: var(--c-stone); /* Use brand stone for hover */
+}
+
+.footer-social {
+    flex: 1 1 200px;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.footer-social a {
+    color: var(--c-cream); /* Use brand cream */
+    transition: color 0.2s;
+    font-size: 1rem; /* Increased size slightly for better visibility */
+}
+
+.footer-social a:hover {
+    color: var(--c-stone); /* Use brand stone for hover */
+}
+
+.footer .back-to-top {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    background: rgba(239, 234, 227, 0.15); /* Use cream with opacity */
+    color: var(--c-cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 1002;
+    text-decoration: none;
+}
+
+.footer .back-to-top:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.footer .back-to-top.hidden {
+    display: none;
+}
+
+/* --- Responsive Footer rules (Original Structure) --- */
+@media (max-width: 480px) {
+    .footer .container {
+        max-width: none;
+        width: 100%;
+        padding: 0 10px;
+        margin: 0;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .footer-brand,
+    .footer-contact,
+    .footer-social {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .footer .back-to-top {
+        top: 15px;
+        right: 15px;
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+}
+/*─────────────────── 8. Responsive Design ───────────────────*/
+
+/* Medium Devices (Tablets, smaller desktops) */
+@media (max-width: 1024px) {
+    .hero-inner h1 { font-size: 2.8rem; }
+    .gallery-grid { column-count: 3; }
+}
+
+/* Small Devices (Tablets, landscape phones) */
+@media (max-width: 768px) {
+    .header-inner { padding: 0 1.5rem; }
+    .logo img { max-height: 55px; } /* Slightly smaller logo on mobile */
+
+    /* --- Mobile Navigation --- */
+    .nav-toggle { display: flex; }
+
+    .nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 100%;
+        background-color: rgba(85, 96, 82, 0.95); /* var(--c-green) */
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .nav.active {
+        transform: translateX(0);
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-list li {
+        margin: 2rem 0;
+    }
+
+    .nav-list a {
+        font-size: 24px;
+    }
+    /* --- End Mobile Navigation --- */
+
+    .hero { padding: 180px 0 80px; }
+    .hero-inner h1 { font-size: 2.2rem; }
+
+    .gallery-grid { column-count: 2; }
+    .gallery-intro p { font-size: 1.8rem; }
+}
+
+/* Extra Small Devices (Portrait phones) */
+@media (max-width: 480px) {
+    .header-inner { padding: 0 1rem; }
+    .logo img { max-height: 45px; }
+
+    .hero { padding: 150px 0 60px; }
+    .hero-inner h1 { font-size: 1.8rem; }
+    .btn { padding: 10px 20px; font-size: 14px; }
+
+    .gallery-grid { column-count: 2; }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    .footer-contact {
+        align-items: center;
+    }
+}
