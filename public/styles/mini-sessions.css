@@ -1,0 +1,615 @@
+.mini-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #FFFFFF;
+}
+
+/* optional – if you want some spacing from the bottom */
+.hero-mini {
+    margin-bottom: 7rem;
+}
+
+.thumbs-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.thumbs {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 3/4;
+}
+
+.thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;    /* smooth zoom */
+}
+
+.thumbs:hover img {
+    transform: scale(1.05);            /* image zooms */
+}
+
+.overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1;           /* dark layer on top of image */
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;           /* text above dark layer */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 1rem;
+    pointer-events: none;
+}
+
+
+.caption-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1;
+    z-index: 2;           /* text above dark layer */
+
+}
+
+.caption-desc {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    margin-top: .4rem; /* small spacing below the title */
+    z-index: 2;           /* text above dark layer */
+
+}
+.thumbs:hover .overlay::before {
+    opacity: 1;
+}
+
+
+
+.mini-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-inline: auto;
+    color: #4b5a45; /* adjust color to match brand */
+}
+
+.mini-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    margin-bottom: .5rem;
+}
+
+.mini-intro p {
+    font-family: 'Lato', sans-serif;
+    margin: .25rem 0;
+}
+
+.mini-intro .note {
+    border: 1px solid #4b5a45;
+    padding: .8rem;
+    display: inline-block;
+}
+
+
+.image3 img {
+    object-position: 60% center;
+}
+
+.image4 img {
+    object-position: 30% center;
+}
+
+
+
+.calendly-section {
+    max-width: 100%;
+    margin: 0;
+    padding: 1rem 0;
+    background-color: #eee9e2 !important;
+}
+
+
+.calendly-heading {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: #4b5a45;
+    margin-bottom: 1.5rem;
+}
+
+/* Tablet (<= 1024px)  */
+@media (max-width: 1024px) {
+    .calendly-heading {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+    .calendly-heading {
+        font-size: 1.3rem;
+        margin-bottom: .75rem;
+    }
+
+    .mini-section {
+       background-position: 20% center;
+    }
+
+    .caption-title {
+
+        font-size: 1.4rem;
+          /* text above dark layer */
+
+    }
+
+
+}
+
+
+
+
+.package-section {
+    background-color: #FFFFFF;
+    text-align: center;
+    padding: 3rem;
+    width: 100%;
+    color: #4b5a45;
+}
+
+.package-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    margin-bottom: .25rem;
+}
+
+.package-section .subtitle {
+    font-family: 'Lato', sans-serif;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+.package-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 600px;
+}
+
+.package-list li {
+    background: #eee9e2;      /* light cream */
+    padding: 1rem;
+    border-radius: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.package-list li strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    display: block;
+}
+
+.package-list li span {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    display: block;
+    margin-top: .25rem;
+    color: #6a6a6a;
+}
+
+/* Responsive heading size */
+@media (max-width: 768px) {
+    .package-section h2 {
+        font-size: 1.6rem;
+    }
+    .package-section .subtitle {
+      text-align: center;
+    }
+
+    .package-list li {
+        text-align: center;
+    }
+
+
+}
+
+
+
+
+
+.summer-gallery {
+    text-align: center;
+    padding: 3rem 7rem;
+    width:100%;
+    background-color: #eee9e2;
+    margin: 0 auto;
+    color: #4b5a45;
+}
+
+.summer-gallery h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.summer-gallery .subtitle {
+    font-family: 'Lato', sans-serif;
+    font-style: italic;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 3fr);
+    gap: 1rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;        /* ← set any height you want  */
+    object-fit: cover;
+}
+
+
+.img7{
+    object-position: center 10% ;
+}
+.img6{
+    object-position: 70% center  ;
+}
+
+.img5{
+    object-position: 40% 40%  ;
+}
+.img4{
+    object-position: 80% 30%  ;
+}
+
+.img2{
+    object-position: 80% 30%  ;
+}
+/* Tablet */
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summer-gallery h2 {
+        font-size: 1.6rem;
+    }
+
+    .gallery-grid img {
+        height: 200px;
+    }
+
+    .summer-gallery {
+
+        padding: 2rem 2rem;
+
+    }
+
+    .summer-gallery .subtitle {
+        font-size: 0.7rem;
+        text-align: center;
+    }
+
+    .img1{
+        object-position: 30% center  ;
+    }
+
+    .img3{
+        object-position: 30% center  ;
+    }
+
+}
+
+
+
+
+.before-book-section {
+    background: #566a50;        /* your green tone */
+    color: #fff;
+    text-align: center;
+    padding: 4rem 1rem;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.before-book-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-style: italic;
+    margin-bottom: .5rem;
+}
+
+.before-book-section p {
+    font-family: 'Lato', sans-serif;
+    font-size: .95rem;
+    margin-bottom: 2rem;
+}
+
+.view-policies-btn {
+    display: inline-block;
+    padding: .75rem 2.5rem;
+    border: 1px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Lato', serif;
+    letter-spacing: 0.5px;
+    transition: background .2s ease;
+    width: 400px;
+}
+
+.view-policies-btn:hover {
+    color: #566a50;
+    background: #fff;
+
+}
+
+/* Responsive heading size */
+@media (max-width: 768px) {
+    .before-book-section h3 {
+        font-size: 2rem;
+    }
+
+    .before-book-section p {
+     text-align: center;
+        font-size: 0.8rem;
+    }
+
+    .view-policies-btn {
+
+        width: 300px;
+    }
+}
+
+
+
+
+
+/* Modal layout */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #f3efe7;
+    max-width: 1000px;
+    padding: 2rem;
+    border-radius: 8px;
+    overflow-y: auto;
+    max-height: 90vh;
+    text-align: left;
+    color: #4b5a45;
+}
+
+/* Typography */
+.modal-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: .5rem;
+}
+
+.modal-content .subtitle {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+}
+
+.modal-content ol,
+.modal-content ul {
+    padding-left: 1.2rem;
+    margin: .4rem 0;
+}
+
+.modal-close-btn {
+    width: 100%;
+    padding: .8rem;
+    margin: 1.5rem auto;
+    border: 1px solid #4b5a45;
+    background: transparent;
+    color: #4b5a45;
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    background: #4b5a45;
+    color: #fff;
+}
+
+
+/* Turn the ordered list into 2 columns */
+.policy-list {
+    column-count: 2;
+    column-gap: 2rem;
+    padding-left: 1.2rem;
+}
+
+/* Make sure list items keep their numbers */
+.policy-list li {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
+/* Fix ul padding inside */
+.policy-list ul {
+    margin-top: .25rem;
+    margin-left: 1rem;
+}
+
+@media (max-width: 768px) {
+
+    /* reset the column layout completely */
+    .modal-content .policy-list {
+        column-count: unset !important;
+        width: 100% !important;
+    }
+
+    /* override modal layout and width */
+    .modal {
+        align-items: flex-start;
+        padding-top: 7rem;
+    }
+
+    .modal-content {
+        width: 90vw !important;        /* full viewport width   */
+        max-width: 90vw !important;    /* no internal limit     */
+        max-height: 75vh !important;    /* still scrollable      */
+        margin: 0 -50px;
+        padding: 1rem ; /* optional  */
+    }
+}
+
+
+
+/* --- Booked Section --- */
+.booked-hero {
+    position: relative;
+    width: 100%;
+    height: 100svh;              /* better on mobile than 100vh */
+    min-height: 520px;           /* keeps it tall enough on small screens */
+    overflow: hidden;
+}
+
+/* Make the image behave like a background that covers */
+.booked-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.6); /* 1 = normal, lower = darker (e.g., 0.7–0.5) */
+
+}
+
+/* Subtle dark overlay for text readability */
+.booked-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.booked-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    color: #fff;
+    padding: clamp(16px, 4vw, 40px);
+}
+
+.booked-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    font-size: clamp(28px, 6vw, 48px);   /* scales across devices */
+    line-height: 1.1;
+}
+
+.booked-content p {
+    font-family: 'Lato', serif;
+    font-size: clamp(14px, 2.5vw, 18px);
+    max-width: 42rem;                     /* keeps lines readable */
+    margin: 0 0 10px 0;
+}
+
+
+
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+    .booked-hero { height: 95svh; }
+    .booked-content { gap: 10px; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+    .booked-hero { height: 100svh;
+
+    }
+    .booked-content p { max-width: 90%; }
+
+
+    .img8 {
+        object-position: 30% center;
+    }
+
+
+    .booked-content h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        margin: 0 0 6px 0;
+        font-size: 40px;   /* scales across devices */
+        line-height: 1.1;
+    }
+
+    .booked-content p {
+        font-family: 'Lato', serif;
+        font-size: clamp(14px, 2.5vw, 18px);
+        max-width: 42rem;                     /* keeps lines readable */
+        margin: 0 0 10px 0;
+        text-align: center;
+    }
+
+
+}
+
+
+.booking-payment {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 3rem;
+    background-color: #f2f2f2;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+    .booking-payment{
+        padding: 1rem;
+    }
+}

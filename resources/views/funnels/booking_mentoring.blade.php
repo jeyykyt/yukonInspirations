@@ -43,15 +43,14 @@
 
 {{-- Hero Section --}}
 <section
-    class="hero-free-guide-image hero-booking"
-    style="background-image: url('{{ asset('images/funnel/free-guide-hero.jpg') }}');"
+    class="hero-free-guide-image hero-booking-mentoring"
+    style="background-image: url('{{ asset('images/booking/hero-booking-mentoring.jpg') }}');"
 ></section>
 <section class="hero-free-guide-content">
     <div class="container reveal">
-        <h1 class="hero-title reveal">Let’s Begin Planning Your Portrait Session</h1>
+        <h1 class="hero-title reveal">Let’s Start Your Mentoring Journey</h1>
         <p class="hero-subtitle reveal" style="font-weight: 500">
-            Tell us a bit about what you’re dreaming up.
-            We’ll review your <br>details and personally guide you to the session type that fits you best.        </p>
+            Tell us what you’d like to learn. <br> We’ll review your details and tailor an in-person or online session just for you.        </p>
 
     </div>
 </section>
@@ -64,110 +63,70 @@
         {{-- feedback message holder --}}
         <div id="booking-feedback" style="margin-bottom:1rem;"></div>
 
-        <form id="booking-form"
-              action="{{ route('booking.submit') }}"
+        <form id="booking-mentoring-form"
+              action="{{ route('booking.submit-mentoring') }}"
               method="POST"
               class="booking-form">
             @csrf
 
-            {{-- Full Name --}}
+            <!-- Name -->
             <div class="form-group">
-                <input
-                    type="text"
-                    name="full_name"
-                    placeholder="Full Name (First Name, Last Name)"
-                    value="{{ old('full_name') }}"
-                    required
-                >
+                <input type="text" name="full_name" placeholder="Full Name (First Name, Last Name)"
+                       value="{{ old('full_name') }}" required>
             </div>
 
-            {{-- Phone --}}
+            <!-- Phone -->
             <div class="form-group">
                 <div class="input-with-icon">
                     <img src="{{ asset('images/canada-flag.svg') }}" alt="🇨🇦">
-                    <input
-                        type="tel"
-                        name="phone"
-                        placeholder="Phone Number"
-                        value="{{ old('phone') }}"
-                        inputmode="tel"
-                        pattern="^((\+63|0)9\d{9}|(\+1)?\d{10})$"
-                        title="Enter PH mobile (0XXXXXXXXXX or +63XXXXXXXXXX) or CA 10-digit (with or without +1)"
-                        required
-                    />
+                    <input type="tel" name="phone" placeholder="Phone Number"
+                           value="{{ old('phone') }}" inputmode="tel"
+                           pattern="^((\+63|0)9\d{9}|(\+1)?\d{10})$"
+                           title="Enter PH mobile (0XXXXXXXXXX or +63XXXXXXXXXX) or CA 10-digit (with or without +1)"
+                           required>
                 </div>
             </div>
-            <!-- Email Input Field -->
+
+            <!-- Email -->
             <div class="form-group">
-                <input
-                    type="email"
-                    name="user_email"
-                    placeholder="Your Email Address"
-                    value="{{ old('user_email') }}"
-                    required
-                >
+                <input type="email" name="email" placeholder="Your Email Address"
+                       value="{{ old('email') }}" required>
             </div>
 
-            {{-- People & Kids Ages --}}
+            <!-- Mentoring Type (dropdown) -->
+            <div class="form-group select-group">
+                <label class="form-label" for="mentoring_type">Mentoring Format</label>
+                <select name="mentoring_type" id="mentoring_type" required>
+                    <option value="" disabled {{ old('mentoring_type') ? '' : 'selected' }}>Select one…</option>
+                    <option value="in_person" {{ old('mentoring_type') === 'in_person' ? 'selected' : '' }}>In-Person</option>
+                    <option value="online"    {{ old('mentoring_type') === 'online'    ? 'selected' : '' }}>Online</option>
+                </select>
+            </div>
+
+            <!-- What would you like to learn? -->
+            <div class="form-group">
+        <textarea name="learning_goals" rows="6" required
+                  placeholder="What would you like to learn? Tell us your goals, topics, and any context.">{{ old('learning_goals') }}</textarea>
+            </div>
+
+            <!-- Date & Time -->
             <div class="form-row">
                 <div class="form-group half">
-                    <input
-                        type="number"
-                        name="people"
-                        placeholder="Number of people in the session"
-                        value="{{ old('people') }}"
-                    >
-                </div>
-                <div class="form-group half">
-                    <input
-                        type="text"
-                        name="kids_ages"
-                        placeholder="Ages of children, if applicable"
-                        value="{{ old('kids_ages') }}"
-                    >
-                </div>
-            </div>
-
-            {{-- Notes --}}
-            <div class="form-group">
-          <textarea
-              name="notes"
-              placeholder="What is your hope for this session? (location, photo use, colors, etc.)"
-          >{{ old('notes') }}</textarea>
-            </div>
-
-            {{-- Date & Time --}}
-            <div class="form-row">
-                <div class="form-group half">
-                    <!-- Label for Date -->
                     <label for="date" class="form-label">Preferred Date</label>
                     <div class="input-with-icon">
                         <i class="fas fa-calendar-alt"></i>
-                        <input
-                            type="date"
-                            id="date"
-                            name="date"
-                            value="{{ old('date') }}"
-                            required
-                        >
+                        <input type="date" id="date" name="date" value="{{ old('date') }}" required>
                     </div>
                 </div>
                 <div class="form-group half">
-                    <!-- Label for Time -->
                     <label for="time" class="form-label">Preferred Time</label>
                     <div class="input-with-icon">
                         <i class="fas fa-clock"></i>
-                        <input
-                            type="time"
-                            id="time"
-                            name="time"
-                            value="{{ old('time') }}"
-                            required
-                        >
+                        <input type="time" id="time" name="time" value="{{ old('time') }}" required>
                     </div>
                 </div>
             </div>
-            {{-- Submit --}}
+
             <button type="submit" class="btn-submit">SUBMIT FORM</button>
         </form>
     </div>
@@ -224,7 +183,7 @@
 @include('layouts.scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const form        = document.getElementById('booking-form'),
+        const form        = document.getElementById('booking-mentoring-form'),
             feedback    = document.getElementById('booking-feedback'),
             modal       = document.getElementById('loading-modal'),
             spinner     = document.getElementById('modal-spinner'),

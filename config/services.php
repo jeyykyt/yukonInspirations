@@ -13,6 +13,10 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+    'systemeio' => [
+        'api_key' => env('SYSTEMEIO_API_KEY'),
+        'form_id' => env('SYSTEMEIO_FORM_ID'),
+    ],
 
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),

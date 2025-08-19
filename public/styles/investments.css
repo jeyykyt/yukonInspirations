@@ -1,0 +1,300 @@
+.investment-section {
+    background-color: #4b5a45;
+    color: #faf3e8;
+    padding: 4rem 1rem;
+}
+
+.investment-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.investment-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    text-align: left;
+    margin-bottom: 2.3rem;
+}
+
+.investment-section p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+/* small tweaks for very narrow screens */
+@media (max-width: 480px) {
+    .investment-section {
+        padding: 2rem 0.75rem;
+    }
+    .investment-title {
+        font-size: 1.7rem;
+    }
+    .investment-section p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .investment-container p{
+        font-size: 14px !important;
+    }
+
+    .investment-container h2{
+        font-size: 28px;
+    }
+}
+
+
+/* Summit Collection */
+.collection-section {
+    background-color: #8c7b63;
+    color: #faf3e8;
+}
+
+.collection-container {
+    display: flex;
+    max-width: none;
+    margin: 0 ;
+}
+
+.collection-image {
+    flex:2;
+
+}
+
+.collection-image img {
+    display: block;
+    width: 100%;
+    max-height: 750px;
+    object-fit: cover;
+    object-position: 90% 40%;
+
+}
+
+.collection-1 img{
+    display: block !important;
+    object-fit: cover !important;
+    object-position: 20% 40%;
+
+    height: 950px;
+}
+
+
+
+.collection-content {
+    flex: 1;
+    padding: 2rem 4rem 2rem 2rem ;
+
+    font-family: 'Lato', sans-serif;
+
+}
+
+.collection-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem;
+}
+
+.collection-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.collection-desc {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    padding-left: 0.5rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.collection-features {
+    list-style: disc inside;
+    margin: 0;
+    padding-left: 2rem;
+}
+
+.collection-features li {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+    .collection-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .collection-content {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .collection-title {
+        font-size: 2rem;
+    }
+
+    .collection-price {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+}
+
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+    .collection-section {
+        padding: 2rem 0.75rem;
+    }
+
+    .collection-title {
+        font-size: 1.75rem;
+    }
+
+    .collection-desc,
+    .collection-features li {
+        font-size: 0.9rem;
+    }
+
+    .collection-image img{
+        height: 400px;
+    }
+    .collection-1{
+        height: 400px;
+
+        object-position: 0 20% !important;
+    }
+
+
+    .collection-price{
+        text-align: center;
+    }
+}
+
+
+/* Take‑Home CTA */
+.takehome-section {
+    background-color: #4b5a45;
+    padding: 4rem 1rem;
+}
+
+.takehome-wrapper {
+    background-color: #8c7b63;
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 3rem;
+}
+
+/* 2/3 image, 1/3 text */
+.takehome-image {
+    flex: 1;
+}
+.takehome-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 2rem;
+
+}
+
+.takehome-content {
+    flex: 1;
+    padding: 4rem;
+}
+.takehome-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: normal;
+    font-size:3rem;
+    line-height: 1.2;
+    color: #faf3e8;
+    margin: 0;
+}
+
+/* Tablet: stack */
+@media (max-width: 768px) {
+    li, p{
+        text-align: left;
+    }
+    .takehome-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+    .takehome-content {
+        padding: 1.5rem;
+    }
+    .takehome-content h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Mobile: tighten up */
+@media (max-width: 480px) {
+    p {text-align: left}
+    .takehome-section {
+        padding: 2rem 0.5rem;
+    }
+    .takehome-content h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Investment: Tablet (≤768px) */
+@media (max-width: 768px) {
+    .investment-section {
+        padding: 3rem 1rem;      /* a bit less top/bottom padding */
+    }
+    .investment-container {
+        padding: 0 1rem;         /* give it some side breathing room */
+    }
+    .investment-title {
+        font-size: 2.2rem;       /* scale down */
+        text-align: center;      /* center on smaller screens */
+        margin-bottom: 1.5rem;   /* tighter space */
+    }
+    .investment-section p {
+        font-size: 1.2rem;       /* scale down paragraphs */
+        line-height: 1.5;
+        text-align: center;      /* center text blocks */
+        margin-bottom: 1rem;     /* tighter spacing */
+    }
+    .investment-container p{
+        text-align: left;        /* give it some side breathing room */
+    }
+}
+
+
+@media (max-width: 768px) {
+    /* 1) Stack everything vertically */
+    .collection-container,
+    .takehome-wrapper {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    /* 2) For “reverse” containers, pull the image above the text */
+    .collection-container.reverse .collection-image,
+    .takehome-wrapper.reverse .takehome-image {
+        order: -1;
+    }
+
+    /* 3) Make sure images fill the width on mobile */
+    .collection-image,
+    .takehome-image {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .collection-image img,
+    .takehome-image img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: cover;
+    }
+}

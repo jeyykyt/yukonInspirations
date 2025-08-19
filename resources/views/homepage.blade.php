@@ -8,39 +8,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="{{ asset('styles/landing.css') }}" rel="stylesheet">
+    <link href="{{ asset('styles/homepage.css') }}" rel="stylesheet">
+    <link href="{{ asset('styles/serve.css') }}" rel="stylesheet">
+    <link href="{{ asset('styles/freebie.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 
 {{-- HEADER --}}
-<header class="header">
-    <div class="container header-inner">
-        {{-- Logo --}}
-        <a href="/" class="logo">
-            <img src="{{ asset('images/yukonLogo.png') }}" alt="Yukon Inspirations">
-        </a>
-
-{{--         Hamburger toggle (hidden on desktop)--}}
-                <button class="nav-toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-
-{{--         Navigation--}}
-                <nav class="nav">
-                    <ul class="nav-list">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">Portfolio</a></li>
-                        <li><a href="#">About</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </nav>
-    </div>
-</header>
+@include('layouts.header')
 
 
 {{-- HERO --}}
@@ -84,6 +65,11 @@
     </div>
 </section>
 
+@include('layouts.hero')
+@include('layouts.serve')
+@include('layouts.freebie')
+
+
 {{-- LIGHTBOX --}}
 <div id="lightbox" class="lightbox">
     <span class="close">&times;</span>
@@ -96,7 +82,7 @@
 @include('layouts.footer')
 
 
-{{-- LIGHTBOX SCRIPT --}}
+
 <script>
     (function(){
         // Hamburger Menu Toggle

@@ -1,0 +1,154 @@
+/*!* 1) full‑width green background *!*/
+/*!* Slider container clips off-screen slides *!*/
+/*.testimonial-section {*/
+/*    position: relative;*/
+/*    overflow: hidden;*/
+/*}*/
+
+/*!* Flex-row of slides *!*/
+/*.testimonial-slider {*/
+/*    display: flex;*/
+/*    transition: transform 0.5s ease-in-out;*/
+/*}*/
+
+/*!* Each slide = 100% width *!*/
+/*.testimonial-slide {*/
+/*    flex: 0 0 100%;*/
+/*    box-sizing: border-box;*/
+/*}*/
+
+/*!* Prev/Next buttons *!*/
+/*.slider-btn {*/
+/*    position: absolute;*/
+/*    top: 50%;*/
+/*    transform: translateY(-50%);*/
+/*    background: rgba(0,0,0,0.4);*/
+/*    color: #fff;*/
+/*    border: none;*/
+/*    width: 2.5rem;*/
+/*    height: 2.5rem;*/
+/*    font-size: 1.5rem;*/
+/*    cursor: pointer;*/
+/*    z-index: 10;*/
+/*}*/
+/*.prev-btn { left: 1rem; }*/
+/*.next-btn { right: 1rem; }*/
+
+/*.testimonial-title{*/
+/*    font-size: 100px;*/
+/*}*/
+/*.testimonial-section {*/
+/*    background-color: #5a6f5a;*/
+/*    padding: 3rem 3rem;*/
+/*    font-family: 'Cormorant Garamond', serif;*/
+/*}*/
+
+
+
+/*!* 3) inner card *!*/
+/*.testimonial-card {*/
+/*    padding: 50px 0;*/
+/*    display: flex;*/
+/*    background-color: #a28f70;  !* matches your inner card *!*/
+/*    overflow: visible;*/
+/*}*/
+
+/*!* 4) left half: image *!*/
+/*.testimonial-image {*/
+/*    flex: 1;*/
+/*    margin-left: -100px;*/
+/*}*/
+/*.testimonial-image img {*/
+/*    display: block;*/
+/*    width: 100%;*/
+/*    height: 500px;*/
+/*    object-fit: cover;*/
+/*}*/
+
+/*!* 5) right half: text *!*/
+/*.testimonial-content {*/
+/*    flex: 0.66;*/
+/*    padding: 2rem;*/
+/*    color: #faf3e8;*/
+/*    display: flex;*/
+/*    flex-direction: column;*/
+/*    justify-content: center;*/
+/*}*/
+
+/*.testimonial-text {*/
+/*    font-size: 3rem;*/
+/*    line-height: 1.3;*/
+/*    margin: 0 0 2rem;*/
+/*}*/
+
+/*.testimonial-author {*/
+/*    font-size: 2rem;*/
+/*    font-weight: 600;*/
+/*    margin: 0;*/
+/*}*/
+
+/*!* ===========================*/
+/*   Tablet (up to 768px wide)*/
+/*   =========================== *!*/
+/*@media (max-width: 768px) {*/
+/*    !* Stack image and content vertically *!*/
+
+/*    .testimonial-title{*/
+/*        font-size: 50px;*/
+/*    }*/
+/*    .testimonial-card {*/
+/*        flex-direction: column;*/
+/*        align-items: center;*/
+/*        padding: 2rem;*/
+/*    }*/
+/*    !* Undo the negative image offset *!*/
+/*    .testimonial-image {*/
+/*        margin: 0;*/
+/*        width: 100%;*/
+/*    }*/
+/*    .testimonial-image img {*/
+/*        !* Let the image auto‑height itself *!*/
+/*        height: auto;*/
+/*        max-height: none;*/
+/*    }*/
+/*    !* Make text full‑width and center it *!*/
+/*    .testimonial-content {*/
+/*        flex: none;*/
+/*        width: 100%;*/
+/*        padding: 1.5rem;*/
+/*        text-align: center;*/
+/*    }*/
+/*    !* Slightly smaller text to fit better *!*/
+/*    .testimonial-text {*/
+/*        font-size: 2rem;*/
+/*    }*/
+/*    .testimonial-author {*/
+/*        font-size: 1.5rem;*/
+/*    }*/
+/*}*/
+
+/*!* ===========================*/
+/*   Mobile (up to 480px wide)*/
+/*   =========================== *!*/
+/*@media (max-width: 480px) {*/
+
+/*    .testimonial-title{*/
+/*        font-size: 43px;*/
+/*    }*/
+/*    !* Narrow the green padding so it doesn’t feel huge on a small phone *!*/
+/*    .testimonial-section {*/
+/*        padding: 2rem 1rem;*/
+/*    }*/
+/*    !* Narrow the “frame” if you’re wrapping .testimonial-card in .testimonial-card-wrapper *!*/
+/*    .testimonial-card-wrapper {*/
+/*        padding: 8px;*/
+/*    }*/
+/*    !* Even smaller text for very small screens *!*/
+/*    .testimonial-text {*/
+/*        font-size: 1.5rem;*/
+/*        line-height: 1.2;*/
+/*    }*/
+/*    .testimonial-author {*/
+/*        font-size: 1.25rem;*/
+/*    }*/
+/*}*/

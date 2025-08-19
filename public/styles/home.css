@@ -1,0 +1,920 @@
+/* public/styles/home.css */
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@400;700&family=Tenor+Sans&display=swap');
+
+/* Reset & Base */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Lato',sans-serif; color:#fff; background:#a28f70; overflow-x:hidden; }
+
+html, body {
+    overflow-x: hidden !important;
+}
+a { text-decoration:none; color:inherit; }
+
+/* Navbar */
+.navbar {
+    position:absolute; top:0; left:0; width:100%;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 40px; z-index:100;
+}
+
+
+
+
+/* make sure your toggle still sits on top */
+.menu-toggle {
+    z-index: 200;
+}
+
+.logo img { height:90px; width:auto; }
+.menu-toggle { display:none; font-size:2rem; cursor:pointer; }
+
+/* Ensure dropdown parent is positioned */
+.dropdown { position: relative; display: inline-block; }
+
+/* Overlay Nav (mobile/tablet) */
+.nav-container {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: rgb(72, 74, 58);
+    transform:translateX(-100%); transition:transform .3s ease;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    z-index:200;
+}
+.nav-container.open { transform:translateX(0); }
+.close-btn {
+    position:absolute; top:20px; right:30px;
+    font-size:2.5rem; cursor:pointer;
+}
+.nav-links { list-style:none; text-align:center; }
+.nav-links li { margin:15px 0; }
+.nav-links li a {
+    font-family:'Cormorant Garamond',serif;
+    font-size:16px; font-weight:600;
+    transition:color .2s;
+}
+.nav-links li a:hover { color: rgba(33, 40, 31, 0.82); }
+
+/* Base dropdown-content (mobile-first) */
+.dropdown-content {
+    display:none; margin-top:8px;
+    background: rgba(84, 101, 79, 0.82); border-radius:4px;
+    width: 200px;
+}
+.dropdown:hover .dropdown-content { display:block; }
+.dropdown-content a {
+    display:block; padding:8px 20px;
+    text-transform:uppercase; font-size:18px;
+}
+
+/* Hero */
+.hero {
+    height:100vh; width:100%;
+    background-size:cover; background-position:center;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    position:relative;
+}
+.hero::after {
+    content:''; position:absolute; inset:0;
+    background:rgba(0,0,0,0.4); z-index:1;
+}
+.hero-content { position:relative; z-index:2; }
+.hero-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:4rem; letter-spacing:2px;
+}
+.hero-subtitle { font-size:1.5rem; margin-top:12px; margin-bottom:80px; }
+.hero-button {
+    margin-top:80px; padding:12px 30px; border:2px solid #fff;
+    font-family:'Tenor Sans',sans-serif; letter-spacing:2px;
+    transition:background .3s,color .3s;
+}
+.hero-button:hover { background:#fff; color:#000; }
+.hero-blogs {
+    /* horizontal   vertical */
+    background-position: 80%    40%;
+}
+
+.hero-invest {
+    /* horizontal   vertical */
+    background-position: 50%    80%;
+}
+
+
+.hero-mentor {
+    /* horizontal   vertical */
+    background-position: 50%    80%;
+}
+.hero-free-guide {
+    /* horizontal   vertical */
+    background-position: 100% 10% ;
+}
+
+
+.hero-family {
+    /* horizontal   vertical */
+    background-position: 60% 20%;
+}
+
+.hero-couple {
+    /* horizontal   vertical */
+    background-position: 60% 15%;
+}
+
+.hero-online {
+    /* horizontal   vertical */
+    background-position: 90% 50%;
+}
+
+.hero-booked-workshop{
+    background-position: 50% 10%;
+}
+
+/* Scroll‑Reveal */
+.reveal {
+    opacity:0; transform:translateY(20px);
+    transition:opacity .6s ease-out, transform .6s ease-out;
+}
+.reveal.active { opacity:1; transform:translateY(0); }
+
+
+
+/* ─── DESKTOP NAV ───────────────────────────────────────────────────────── */
+@media (min-width: 1025px) {
+    .nav-container {
+        position: static;
+        transform: none !important;
+        width: auto;
+        height: auto;
+        background: transparent;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .menu-toggle,
+    .close-btn {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: flex-start !important;  /* ← links hug the left */
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0 20px;                              /* spacing between items */
+    }
+
+    .nav-links li {
+        margin: 0;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    /* dropdown positioning */
+    .dropdown {
+        position: relative;
+    }
+    .dropdown-content {
+        position:absolute;
+        top:65%;
+        margin-top:8px;
+        left:50%;
+        transform:translateX(-50%);
+        display:none;
+
+        flex-direction: column;
+        background: rgba(84, 101, 79, 0.93);
+        padding: 8px 0;
+        border-radius: 4px;
+        min-width: 150px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        z-index: 1000;
+    }
+    .dropdown:hover .dropdown-content {
+        display: flex;
+    }
+    .dropdown-content a {
+        padding: 8px 20px;
+        white-space: nowrap;
+        text-align: center;
+        color: #fff;
+        font-size: 12px !important;
+    }
+}
+
+/* ─── TABLET/MOBILE OVERLAY MENU ───────────────────────────────────────── */
+@media (max-width: 1024px) {
+
+    .navbar {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        z-index: 10000;
+    }
+    .menu-toggle {
+        display: block;
+        position: absolute;  /* now absolute within a fixed navbar */
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+        cursor: pointer;
+    }
+
+    .nav-container {
+        position: fixed;
+        top: 0; right: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(84,101,79,0.93);
+
+        /* START off-screen */
+        transform: translateX(100%);
+        /* THIS is the key: animate the transform property */
+        transition: transform 0.3s ease-in-out;
+        z-index: 999;
+    }
+
+    /* when you add .open, slide it back into view */
+    .nav-container.open {
+        transform: translateX(0);
+    }
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 2.5rem;
+    }
+
+    .nav-links {
+        list-style: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;   /* ← links align left */
+    }
+    .nav-links li {
+        width: 100%;
+        margin: 20px 0;
+        position: relative;
+    }
+    .nav-links li a {
+        display: block;
+        width: 100%;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2rem !important;
+        font-weight: 600;
+        color: #fff;
+        text-align: left;
+        padding-left: 20px;        /* indent from screen edge */
+    }
+
+    /* portfolio “+” indicator */
+    .dropdown > a::after {
+        content: '+';
+        margin-left: 12px;
+        font-size: 1.2rem;
+        transition: transform 0.2s;
+    }
+    .dropdown.open > a::after {
+        transform: rotate(45deg);
+    }
+
+    /* submenu */
+    .dropdown-content {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;   /* left‑align its items */
+        margin-top: 12px;
+        margin-left: 20px;         /* indent under parent link */
+        width: auto;
+        background: transparent;
+    }
+    .dropdown.open .dropdown-content {
+        display: flex;
+    }
+    .dropdown-content a {
+        padding: 8px 0;
+        font-size: 1.2rem;
+        text-align: left;
+    }
+
+    .logo img {
+        height: 70px;
+        width: auto;
+        margin-left: -40px;
+    }
+}
+
+/* ─── SMALLER MOBILE TWEAKS ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    /* default: transparent */
+    .navbar.scrolled {
+        background-color: rgba(0, 0, 0, 0.31);   /* semi-dark backdrop */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        position: fixed;                         /* pin it when scrolled */
+    }
+    .hero-home {
+        /* move the focal point toward the right */
+        background-position: 40% center;
+    }
+
+    .hero-photographers {
+        /* move the focal point toward the right */
+        background-position: 40% center;
+    }
+
+    .hero-port {
+        /* move the focal point toward the right */
+        background-position: 70% center;
+    }
+
+    .hero-invest {
+
+        background-position: 40% center;
+    }
+    .hero-mentor {
+
+        background-position: 70% center;
+    }
+
+    .hero-blogs {
+        /* horizontal   vertical */
+        background-position: 60% center;
+    }
+    .hero-contact {
+        /* horizontal   vertical */
+        background-position: 60% center;
+    }
+
+    .hero-mentor {
+        /* horizontal   vertical */
+        background-position: 60% center;
+    }
+
+    .hero-family {
+        /* horizontal   vertical */
+        background-position: 60% 10%;
+    }
+
+    .hero-free-guide {
+        /* horizontal   vertical */
+        background-position: 55% center ;
+    }
+    .hero-online {
+        /* horizontal   vertical */
+        background-position: 40% 60%;
+    }
+
+    .hero-workshop {
+        /* horizontal   vertical */
+        background-position: 35% 60%;
+    }
+
+
+    .navbar {
+        padding: 15px 20px;
+    }
+    .nav-links a {
+        font-size: 2rem !important;
+    }
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+        text-align: center;
+    }
+    .hero-button {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /*.hero-invest {*/
+    /*    background-size: 270% auto;        !* try values between 80–100% *!*/
+
+    /*}*/
+}
+
+/* ==============================
+   Welcome Section (revised)
+   ============================== */
+.welcome {
+    background-color: #4b5a45;
+    color: #fff;
+    padding: 80px 20px;
+}
+
+.welcome-container {
+    display: flex;
+    align-items: center;
+    gap: 80px;                /* less side‑gap */
+    width: 90%;
+    max-width: 1400px;        /* wider on big screens */
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.welcome-image {
+    flex: 1;                  /* two‑thirds of available space */
+    border-radius: 24px;      /* round corners on container */
+    overflow: hidden;         /* clip the img to those corners */
+}
+
+.welcome-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;         /* reset on img itself */
+}
+
+.welcome-text {
+    flex: 0.5;                  /* one‑third of available space */
+    padding: 0 40px;
+}
+
+.welcome-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.welcome-text p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+/* — tablet (up to 1024px) — */
+@media (max-width: 1024px) {
+    .welcome-container {
+        gap: 40px;
+    }
+    .welcome-image {
+        flex: 1 1 60%;
+    }
+    .welcome-text {
+        flex:    1 1 40%;
+        padding: 0 20px;
+    }
+    .welcome-text h2 {
+        font-size: 2.5rem;
+    }
+    .welcome-text p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+/* — mobile (up to 768px) — */
+@media (max-width: 768px) {
+    .welcome-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .welcome-image,
+    .welcome-text {
+        flex: 1 1 100%;
+        padding: 0;
+    }
+    .welcome-text {
+        padding-top: 20px;
+    }
+    .welcome-text h2 {
+        font-size: 2rem;
+        text-align: center;
+    }
+    .welcome-text p {
+        font-size: 0.9rem;
+        text-align: left;
+    }
+}
+
+/* Base grid — no fixed height */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    width: 100%;
+}
+
+/* Desktop: exactly three columns */
+@media (min-width: 1025px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Tablet/Mobile: one column */
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Each panel keeps a 3:5 (w:h) portrait ratio */
+.feature-item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 5;
+}
+
+/* Img fills & crops to that box */
+.feature-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.feature-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay stays the same */
+.feature-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.feature-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    margin-bottom: 8px;
+}
+.feature-overlay p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin: 0;
+}
+
+/* Mobile text tweaks */
+@media (max-width: 600px) {
+    .feature-overlay h3 { font-size: 2.5rem; }
+    .feature-overlay p  { font-size: 1.2rem;     text-align: center;
+    }
+    .welcome-text p {
+
+        text-align: center;
+    }
+}
+
+
+/* ==============================
+   From the Blog Section
+   ============================== */
+.blog-section {
+    width: 100%;
+    padding: 80px ;             /* vertical padding only */
+    background-color: #8c7b63;
+}
+
+.blog-section__title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: #4b5a45;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* — Grid layout — */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* — Individual card — */
+.blog-card {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 400px;
+    transition: transform 0.3s ease;
+}
+.blog-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+
+    filter: brightness(35%);
+
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+
+.blog-card:hover {
+    transform: scale(1.03);
+}
+
+/* — Overlay content centered — */
+.blog-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    z-index: 1;
+
+}
+
+.blog-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    margin: 0 0 8px;
+}
+
+.blog-overlay p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    margin: 0 0 16px;
+    text-align: center;
+
+}
+
+/* — Read More button — */
+.read-more-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.read-more-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* — Tablet (≤1024px) — */
+@media (max-width: 1024px) {
+    .blog-section {
+
+        padding: 40px ;
+
+    }
+    .blog-grid {
+        gap: 20px;               /* keep panels spaced */
+    }
+    .blog-card {
+        height: auto;            /* let aspect-ratio drive height */
+        aspect-ratio: 4 / 3;     /* maintain a nice box */
+    }
+
+    .blog-card:hover {
+        transform: scale(1.03);
+    }
+    .blog-overlay h3 { font-size: 1.75rem; }
+    .blog-overlay p  { font-size: 0.9rem;    text-align: center;
+    }
+    .read-more-btn  { padding: 8px 16px; font-size: 0.8rem; }
+}
+
+/* — Mobile (≤600px) — */
+@media (max-width: 600px) {
+    .blog-section {
+
+        padding: 30px ;
+
+    }
+    .blog-grid {
+        grid-template-columns: 1fr; /* stack one per row */
+        gap: 20px;
+    }
+    .blog-card {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+    .blog-card:hover {
+        transform: scale(1.03);
+    }
+    .blog-overlay h3 { font-size: 1.5rem; }
+    .blog-overlay p  { font-size: 0.8rem; }
+    .read-more-btn  { padding: 6px 12px; font-size: 0.75rem; }
+}
+
+
+/* ==============================
+   Site Footer
+   ============================== */
+.site-footer {
+    background-color: #4b5a45;
+    color: #fff;
+    padding: 60px 0 0;
+    z-index: 10;
+}
+
+/* — Footer Nav — */
+.footer-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin: 0 0 40px;
+    padding: 0;
+}
+.footer-nav li {
+    position: relative;
+}
+
+.footer-dropdown {
+    position: relative;    /* make this the positioning context */
+}
+
+
+.footer-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+.footer-nav a:hover {
+    color: #ddd;
+}
+
+/* — Portfolio Dropdown — */
+.footer-dropdown-content-fp {
+     display: none !important;
+     position: absolute;
+     top: 100%;
+     left: -16%;
+     transform: translateX(-50%);
+     background: rgba(140, 123, 99, 0.88);
+     border-radius: 4px;
+     padding: 7px 5px !important;
+     list-style: none;
+     min-width: 230px;
+     z-index: 20 !important;
+     text-align: center;
+     white-space: nowrap;
+ }
+
+ .footer-dropdown-content-p{
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: -80%;
+    transform: translateX(-50%);
+    background: rgba(140, 123, 99, 0.88);
+    border-radius: 4px;
+    padding: 7px 5px !important;
+    list-style: none;
+    min-width: 230px;
+    z-index: 20 !important;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* show the submenu on LI hover */
+.footer-dropdown:hover > .footer-dropdown-content-p {
+    display: block !important;
+}
+
+.footer-dropdown:hover > .footer-dropdown-content-fp {
+    display: block !important;
+}
+
+/* remove any extra spacing on the LIs */
+.footer-dropdown-content-p li, .footer-dropdown-content-fp li{
+    margin: 0;
+    padding: 0;
+}
+
+/* control the gap between the two links here */
+.footer-dropdown-content-p a, .footer-dropdown-content-fp a {
+    display: block;
+    padding: 5px 16px;           /* tweak the vertical padding as needed */
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+
+.footer-dropdown-content-p a:hover, .footer-dropdown-content-fp a:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+
+/* — Main text blocks — */
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    text-align: center;
+    line-height: 1.7;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+}
+.footer-content p {
+    margin-bottom: 1.5em;
+    padding: 10px;
+    text-align: left;
+}
+
+/* — Bottom row — */
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    align-content: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 20px;
+    height: 100px;
+}
+.footer-logo img {
+    height: 100px;
+}
+.footer-copy {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    padding: 10px;
+}
+
+/* 1) Let the footer bleed out */
+
+
+/* 2) Make sure the nav itself isn’t transformed away */
+.footer-nav,
+.footer-nav ul {
+    transform: none !important;
+}
+
+
+
+/* — Tablet & Mobile Responsive Footer Nav & Dropdown — */
+@media (max-width: 768px) {
+    .footer-nav ul {
+        gap: 10px;
+        margin-bottom: 30px !important;
+        overflow-x: visible;
+
+    }
+    .footer-nav a {
+        font-size: 0.85rem;     /* slightly smaller text */
+    }
+
+
+    /* Tighter spacing inside the dropdown */
+    .footer-dropdown-content-p a, .footer-dropdown-content-fp a {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        text-align: center;
+
+    }
+
+
+    .footer-logo img {
+        height: 50px;
+        margin-left: -15px;
+    }
+    .footer-copy {
+
+        font-size: 0.7rem;
+        padding: 7px;
+    }
+
+
+}

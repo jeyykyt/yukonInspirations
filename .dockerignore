@@ -1,0 +1,16 @@
+# Node and vendor folders (we install inside the container)
+node_modules
+vendor
+
+# Laravel storage & logs (we only need the code)
+storage
+public/storage
+
+# Environment files
+.env
+.env.*
+
+# IDE / Git files
+.git
+.idea
+.vscode

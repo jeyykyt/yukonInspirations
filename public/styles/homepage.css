@@ -1,0 +1,206 @@
+/* ================================================== */
+/* 1) DESKTOP STYLES (UNCHANGED)                      */
+/* ================================================== */
+
+.yukon-artistic-block {
+    background-color: #7A9EAB;
+    padding: 100px 20px;
+    overflow: hidden;
+    font-family: 'Lato', sans-serif;
+    color: #2F2F2F;
+}
+
+.artistic-grid-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(8, 55px);
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 25px;
+}
+
+.image-box {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.2);
+}
+.image-box img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+.image-box:hover img { transform: scale(1.05); }
+
+.image-1 { grid-column: 1 / span 5; grid-row: 7 / span 8; }
+.image-2 { grid-column: 5 / span 8; grid-row: 1 / span 5; }
+.image-3 { grid-column: 8 / span 4; grid-row: 6 / span 3; z-index:12; }
+
+.handwritten-quote {
+    font-family:'Caveat', cursive;
+    font-size:2.2rem; font-weight:700;
+    color:#b24324;
+    grid-column:7 / span 3; grid-row:5 / span 1;
+    z-index:13; transform:rotate(-8deg);
+    text-align:center;
+    text-shadow:0 0 15px rgba(239,234,227,0.5);
+}
+
+/* ================================================== */
+/* 2) TEXT‑CARD WITH BLURRED BACKGROUND               */
+/* ================================================== */
+.text-card {
+    position: relative;
+    grid-column: 2 / span 6;
+    grid-row:    2 / span 5;
+    background-color: rgba(239,234,227,0.7);
+    padding: 40px 50px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.text-card::before {
+    content: "";
+    position: absolute;
+    top:   -20px; left: -20px;
+    right: -20px; bottom: -20px;
+    /*background-image:*/
+
+    /*    url("/images/carousel/1.jpg"),*/
+    /*    url("/images/carousel/4.jpg"),*/
+    /*    url("/images/carousel/12.jpg");*/
+
+
+    background-position:
+        10% center,
+        50% center,
+        90% center;
+    background-size:
+        30% auto,
+        40% auto,
+        30% auto;
+    background-repeat: no-repeat;
+    filter: blur(8px);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+/* text content */
+.section-subtitle {
+    font-weight:700; text-transform:uppercase; letter-spacing:2px;
+    font-size:0.9rem; color:#C2765E;
+    margin-bottom: 10px;
+}
+.main-headline {
+    font-family:'Playfair Display', serif;
+    font-size:3.8rem; font-weight:600; line-height:1.15;
+    margin:0 0 20px; color:#2F2F2F;
+}
+.text-card p {
+    font-size:1rem; line-height:1.7; max-width:450px;
+    margin-bottom:30px;
+}
+.artistic-btn {
+    display:inline-block; padding:12px 30px;
+    font-weight:700; text-transform:uppercase;
+    letter-spacing:1.5px; font-size:0.8rem;
+    color:#C2765E; background:transparent;
+    border:2px solid #C2765E;
+    text-decoration:none; transition:all 0.4s ease;
+}
+.artistic-btn:hover {
+    background-color:#C2765E; color:#fff;
+}
+.button-subtitle {
+    font-size:0.8rem; color:#556052;
+    max-width:250px; margin-top:8px; line-height:1.4;
+}
+
+/* hide any leftover mobile stacks */
+.mobile-image-stack { display: none; }
+
+
+/* ================================================== */
+/* 3) TABLET LAYOUT (≤1024px) — GRID → BLOCK, CENTER  */
+/* ================================================== */
+@media (min-width: 1025px){
+    background-image: none;
+}
+@media (max-width: 1024px) {
+    .yukon-artistic-block {
+        padding: 60px 10px;
+    }
+    .artistic-grid-container {
+        display: block;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 0;
+    }
+    .image-box, .handwritten-quote {
+        display: none;
+    }
+
+    .text-card {
+        width: 95%;
+        margin: 0 auto 15px;
+        padding: 30px 20px;
+    }
+    .section-subtitle,
+    .main-headline,
+    .button-subtitle {
+        text-align: center;
+    }
+    .main-headline { font-size: 3rem; margin-bottom: 15px; }
+    .section-subtitle { font-size: 0.85rem; }
+    .button-subtitle  { font-size: 0.8rem; }
+
+    /* keep your button the same desktop size */
+    .artistic-btn {
+        display: inline-block;
+        width: auto;
+        margin: 10px auto 0;
+    }
+}
+
+/* ================================================== */
+/* 4) MOBILE LAYOUT (≤768px) — SIMPLER & COMPACT      */
+/* ================================================== */
+@media (max-width: 768px) {
+    .yukon-artistic-block {
+        padding: 40px 10px;
+    }
+
+    .text-card {
+        padding: 20px;
+    }
+    .main-headline { font-size: 2.5rem; }
+    .section-subtitle,
+    .button-subtitle { font-size: 0.8rem; }
+
+    .artistic-btn {
+        display: inline-block;
+        width: auto;
+        margin: 10px auto 0;
+        padding: 10px 20px;
+    }
+}
+
+/* ================================================== */
+/* 5) SMALL PHONE (≤480px) — FINAL TWEAKS             */
+/* ================================================== */
+@media (max-width: 480px) {
+    .yukon-artistic-block {
+        padding: 20px 5px 0;
+    }
+    .text-card {
+        padding: 15px;
+    }
+    .main-headline { font-size: 2rem; }
+    .artistic-btn {
+        font-size: 0.7rem;
+        padding: 8px 16px;
+    }
+    .button-subtitle { font-size: 0.7rem; }
+}

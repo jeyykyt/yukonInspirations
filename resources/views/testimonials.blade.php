@@ -7,6 +7,13 @@
     <title>Yukon Inspirations</title>
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/testimonials.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/investments.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/contacts.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/mentoring.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/blogs.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 
 </head>
 <body>
@@ -16,55 +23,21 @@
 
 
 {{-- Hero Section --}}
-<section class="hero" style="background-image: url('{{ asset('images/home/home-bg.jpg') }}');">
-    <div class="hero-content">
-        <h1 class="hero-title reveal">TIMELESS PORTRAITS</h1>
-        <p class="hero-subtitle reveal">INSPIRED BY THE BEAUTY OF THE NORTH</p>
-        <a href="#contact" class="hero-button reveal">SCHEDULE A SESSION</a>
+<section class="hero" style="background-image: url('{{ asset('images/testimonials/testimonial-bg.jpg') }}');">
+    <div class="hero-content reveal">
+        <h1 class="hero-title reveal testimonial-title" >TESTIMONIALS</h1>
+        <p class="hero-subtitle reveal ">REAL EXPERIENCES. LASTING IMPRESSIONS.</p>
+        @include('comp.sched-session-button')
     </div>
 </section>
 
+@include('layouts.testimonials.testimony')
 
 
 @include('layouts.footer')
 
 {{-- Scripts --}}
-<script>
-    // Menu open/close
-    const openMenu = document.getElementById('open-menu');
-    const closeMenu = document.getElementById('close-menu');
-    const navContainer = document.getElementById('nav-container');
-    openMenu.addEventListener('click', () => navContainer.classList.add('open'));
-    closeMenu.addEventListener('click', () => navContainer.classList.remove('open'));
-
-    // Scroll‑reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
-
-    document.querySelectorAll('.dropdown > a').forEach(link => {
-        link.addEventListener('click', e => {
-            e.preventDefault();
-            link.parentElement.classList.toggle('open');
-        });
-    });
-
-    if (window.innerWidth <= 768) {
-        document.querySelectorAll('.footer-dropdown > a').forEach(link => {
-            link.addEventListener('click', e => {
-                e.preventDefault();                       // prevent jump
-                link.parentElement.classList.toggle('open');
-            });
-        });
-    }
-</script>
+@include('layouts.scripts')
 
 </body>
 </html>

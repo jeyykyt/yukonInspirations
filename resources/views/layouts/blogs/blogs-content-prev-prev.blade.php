@@ -28,9 +28,11 @@
                 @endphp
 
                 <article class="post-card reveal">
-                    <a href="{{ route('blogs.show', $blog->slug) }}" class="post-link">
-
-                    <figure class="post-image reveal">
+                    <a href="{{ route('blogs.index') }}?open={{ $blog->id }}"
+                       class="post-link"
+                       data-blog='@json($payload, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)'
+                    >
+                        <figure class="post-image reveal">
                             <img src="{{ asset($blog->image_path) }}"
                                  alt="{{ $blog->title }}">
                         </figure>
@@ -55,29 +57,29 @@
 </section>
 
 {{-- ── Modal Overlay ─────────────────────── --}}
-{{--<div id="blog-modal" class="modal-overlay hidden">--}}
-{{--    <div class="modal-content">--}}
-{{--        <button id="modal-close" class="modal-close">&times;</button>--}}
-{{--        <div class="modal-body">--}}
-{{--            <div class="modal-left">--}}
-{{--                <img id="modal-img" src="" alt="" class="modal-img">--}}
-{{--            </div>--}}
-{{--            <div class="modal-right">--}}
-{{--                <h3 id="modal-title" class="modal-title"></h3>--}}
-{{--                <p class="modal-meta">--}}
-{{--                    <span id="modal-name" class="modal-name"></span>--}}
-{{--                    @if(false)==><!-- only show if name/location present -->@endif--}}
-{{--                    | <span id="modal-location" class="modal-location"></span>--}}
-{{--                    | <strong id="modal-category" class="modal-category"></strong>--}}
-{{--                </p>--}}
-{{--                <p id="modal-published" class="modal-date"></p>--}}
-{{--                <div id="modal-description" class="modal-description"></div>--}}
+<div id="blog-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <button id="modal-close" class="modal-close">&times;</button>
+        <div class="modal-body">
+            <div class="modal-left">
+                <img id="modal-img" src="" alt="" class="modal-img">
+            </div>
+            <div class="modal-right">
+                <h3 id="modal-title" class="modal-title"></h3>
+                <p class="modal-meta">
+                    <span id="modal-name" class="modal-name"></span>
+                    @if(false)==><!-- only show if name/location present -->@endif
+                    | <span id="modal-location" class="modal-location"></span>
+                    | <strong id="modal-category" class="modal-category"></strong>
+                </p>
+                <p id="modal-published" class="modal-date"></p>
+                <div id="modal-description" class="modal-description"></div>
 
-{{--                <p id="modal-excerpt" class="modal-excerpt"></p>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-{{--</div>--}}
+                <p id="modal-excerpt" class="modal-excerpt"></p>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 
@@ -115,50 +117,50 @@
 {{--</section>--}}
 
 {{-- ── Modal Script & auto‑open on ?open=… ─────────────────────── --}}
-{{--<script>--}}
-{{--    const M = id => document.getElementById(id);--}}
+<script>
+    const M = id => document.getElementById(id);
 
-{{--    // open modal on click--}}
-{{--    document.querySelectorAll('.post-link').forEach(link => {--}}
-{{--        link.addEventListener('click', e => {--}}
-{{--            e.preventDefault();--}}
-{{--            const modal = M('blog-modal');--}}
-{{--            const data  = JSON.parse(link.dataset.blog);--}}
+    // open modal on click
+    document.querySelectorAll('.post-link').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const modal = M('blog-modal');
+            const data  = JSON.parse(link.dataset.blog);
 
-{{--            M('modal-img').src             = data.image;--}}
-{{--            M('modal-title').textContent   = data.title;--}}
-{{--            M('modal-name').textContent    = data.name;--}}
-{{--            M('modal-location').textContent= data.location;--}}
-{{--            M('modal-category').textContent= data.category;--}}
-{{--            M('modal-published').textContent = data.published;--}}
-{{--            M('modal-excerpt').textContent = data.excerpt;--}}
-{{--            M('modal-description').textContent = data.description;--}}
+            M('modal-img').src             = data.image;
+            M('modal-title').textContent   = data.title;
+            M('modal-name').textContent    = data.name;
+            M('modal-location').textContent= data.location;
+            M('modal-category').textContent= data.category;
+            M('modal-published').textContent = data.published;
+            M('modal-excerpt').textContent = data.excerpt;
+            M('modal-description').textContent = data.description;
 
-{{--            modal.classList.remove('hidden');--}}
-{{--        });--}}
-{{--    });--}}
+            modal.classList.remove('hidden');
+        });
+    });
 
-{{--    // close handlers--}}
-{{--    M('modal-close').addEventListener('click', () =>--}}
-{{--        M('blog-modal').classList.add('hidden')--}}
-{{--    );--}}
-{{--    M('blog-modal').addEventListener('click', e => {--}}
-{{--        if (e.target.id === 'blog-modal') {--}}
-{{--            e.target.classList.add('hidden');--}}
-{{--        }--}}
-{{--    });--}}
+    // close handlers
+    M('modal-close').addEventListener('click', () =>
+        M('blog-modal').classList.add('hidden')
+    );
+    M('blog-modal').addEventListener('click', e => {
+        if (e.target.id === 'blog-modal') {
+            e.target.classList.add('hidden');
+        }
+    });
 
-{{--    // on page load, if ?open={id} is present, auto‑click that card--}}
-{{--    document.addEventListener('DOMContentLoaded', () => {--}}
-{{--        const params = new URLSearchParams(window.location.search);--}}
-{{--        const openId = params.get('open');--}}
-{{--        if (!openId) return;--}}
+    // on page load, if ?open={id} is present, auto‑click that card
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const openId = params.get('open');
+        if (!openId) return;
 
-{{--        const selector = `.post-link[href$="open=${openId}"]`;--}}
-{{--        const link = document.querySelector(selector);--}}
-{{--        if (link) {--}}
-{{--            // delay just a touch so the above bindings exist--}}
-{{--            setTimeout(() => link.click(), 50);--}}
-{{--        }--}}
-{{--    });--}}
-{{--</script>--}}
+        const selector = `.post-link[href$="open=${openId}"]`;
+        const link = document.querySelector(selector);
+        if (link) {
+            // delay just a touch so the above bindings exist
+            setTimeout(() => link.click(), 50);
+        }
+    });
+</script>

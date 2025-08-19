@@ -1,0 +1,326 @@
+.mentoring-section {
+    background-color: #4b5a45;
+    color: #faf3e8;
+    padding: 4rem 1rem;
+}
+
+.mentoring-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.mentoring-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    text-align: left;
+    margin-bottom: 2.3rem;
+}
+
+.mentoring-section p {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .mentoring-section p {
+        font-size: 20px;
+        margin-bottom: 1rem;
+    }
+}
+
+/* small tweaks for very narrow screens */
+@media (max-width: 480px) {
+    .mentoring-section {
+        padding: 2rem 0.75rem;
+    }
+    .mentoring-title {
+        font-size: 1.7rem;
+    }
+    .mentoring-section p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .mentoring-container p{
+        font-size: 14px !important;
+    }
+
+    .mentoring-container h2{
+        font-size: 28px;
+    }
+}
+
+
+
+
+
+/* Mentoring Collection Sections */
+
+
+
+.mentoring-collection-section {
+    background-color: #8c7b63;
+    color: #faf3e8;
+    margin: 0;
+
+}
+
+/* Flex layout */
+.mentoring-collection-container {
+    display: flex;
+    max-width: none;
+    margin: 0;
+}
+
+/* Image side */
+.mentoring-collection-image {
+    flex: 1;
+}
+.mentoring-collection-image img {
+    display: block;
+    width: 100%;
+    max-height: 900px;
+    object-fit: cover;
+}
+
+/* Content side */
+.mentoring-collection-content {
+    flex: 0.66;
+    padding: 2rem 2rem 2rem 4rem;
+    font-family: 'Lato', sans-serif;
+    margin: 77px;
+}
+
+.mentoring-collection-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem;
+}
+
+.mentoring-collection-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.mentoring-collection-desc {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    padding-left: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mentoring-collection-features {
+    list-style: disc inside;
+    margin: 0;
+    padding-left: 2rem;
+}
+.mentoring-collection-features li {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+@media (max-width: 1300px) {
+
+    .mentoring-collection-content {
+        padding: 1rem;
+
+        margin: 0 !important;
+    }
+
+    .mentoring-collection-title {
+        font-size: 2.5rem;
+    }
+
+    .mentoring-collection-price {
+        font-size: 2.5rem;
+    }
+}
+
+@media(max-width: 1024px){
+
+    .mentoring-collection-image img {
+
+        height: 1200px;
+    }
+
+    .mentoring-collection-desc{
+        font-size: 18px;
+    }
+}
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+    .mentoring-collection-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .mentoring-collection-content {
+        width: 100%;
+        padding: 1.5rem;
+        margin: 0;
+    }
+    .mentoring-collection-title {
+        font-size: 2rem;
+    }
+    .mentoring-collection-price {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+
+}
+
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+    .mentoring-collection-section {
+        padding: 2rem 0.75rem;
+    }
+    .mentoring-collection-title {
+        font-size: 1.75rem;
+    }
+    .mentoring-collection-desc,
+    .mentoring-collection-features li {
+        font-size: 0.9rem;
+    }
+    .mentoring-collection-image img {
+        height: 400px;
+    }
+    .mentoring-collection-price {
+        text-align: center;
+    }
+}
+
+/* mentoring-takehome.css */
+
+/* Mentoring Take‑Home CTA */
+.mentoring-takehome-section {
+    background-color: #4b5a45;
+    padding: 4rem 1rem;
+}
+
+.mentoring-takehome-wrapper {
+    background-color: #8c7b63;
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 3rem;
+}
+
+/* 2/3 image, 1/3 text */
+.mentoring-takehome-image {
+    flex: 1;
+}
+.mentoring-takehome-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 2rem;
+}
+
+/* Content side: same layout, just center its contents */
+.mentoring-takehome-content {
+    flex: 1;
+    padding: 4rem;
+    text-align: center;
+}
+
+.mentoring-takehome-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: normal;
+    font-size: 3rem;
+    line-height: 1.2;
+    color: #faf3e8;
+    margin: 0 0 1.5rem;
+    text-align: left;
+}
+
+/* Button */
+.mentoring-button {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 12px 30px;
+    border: 2px solid #fff;
+    font-family: 'Tenor Sans', sans-serif;
+    letter-spacing: 2px;
+    transition: background .3s, color .3s;
+}
+.mentoring-button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+    .mentoring-takehome-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+    .mentoring-takehome-content {
+        padding: 2rem 1rem;
+    }
+    .mentoring-takehome-content h2 {
+        font-size: 2rem;
+        text-align: center;
+
+    }
+    .mentoring-button {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+}
+
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+    .mentoring-takehome-section {
+        padding: 2rem 0.5rem;
+    }
+    .mentoring-takehome-content {
+        padding: 1.5rem 0.75rem;
+    }
+    .mentoring-takehome-content h2 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+    .mentoring-button {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+        margin-top: 0.75rem;
+    }
+}
+
+/* ─── Mentoring: image above text on mobile ─────────────────────────────── */
+@media (max-width: 768px) {
+    /* stack each container vertically */
+    .mentoring-collection-container {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    /* pull the image above its text */
+    .mentoring-collection-image {
+        order: -1 !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .mentoring-collection-image img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* make sure the text still fills the width */
+    .mentoring-collection-content {
+        width: 100% !important;
+        padding: 1rem !important;
+    }
+}

@@ -1,0 +1,549 @@
+/* ── your existing CSS ── */
+/* ── Creative Gift Section ───────────────── */
+.gift-section {
+    background-color: #ffffff;
+    padding: 80px 16px;
+}
+
+.gift-container {
+    max-width: 800px;
+    margin: 0;
+    text-align: left;
+}
+
+.gift-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size: 6rem;
+    color: #54654f;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.gift-copy {
+    font-size: 1.5rem;
+    color: #54654f;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.gift-emphasis {
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #54654f;
+    margin-bottom: 32px;
+}
+
+.gift-button {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border: 2px solid #2f432b;
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    color: #2f432b;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background-color .2s, color .2s;
+}
+
+.gift-button:hover {
+    background-color: #2f432b;
+    color: #ffffff;
+}
+
+/* ── Responsive ────────────────────────── */
+@media (max-width: 768px) {
+    .gift-section {
+        padding: 60px 16px;
+    }
+    .gift-title {
+        font-size: 3.5rem;
+    }
+    .gift-copy {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+    .gift-emphasis {
+        font-size: 1.2rem;
+
+        margin-bottom: 24px;
+    }
+    .gift-button {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gift-section {
+        padding: 40px 12px;
+    }
+    .gift-title {
+        font-size: 2.5rem;
+    }
+    .gift-copy {
+        font-size: 0.95rem;
+    }
+    .gift-emphasis {
+        font-size: 0.95rem;    }
+}
+
+
+/* ── Founder Section ───────────────────── */
+.founder-section {
+    padding: 80px 16px;
+    background-color: #ffffff;
+}
+
+.founder-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap; /* allow stacking */
+}
+
+.founder-image {
+    flex: 1 1 40%;
+}
+
+.founder-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.founder-text {
+    flex: 1 1 55%;
+}
+
+.founder-title {
+    font-family:'Cormorant Garamond',serif;
+    font-style: italic;
+    font-size: 4rem;
+    color: #54654f;
+    margin-bottom: 16px;
+}
+
+.founder-intro {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #54654f;
+    margin-bottom: 24px;
+
+}
+
+.founder-bio {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 16px;
+}
+
+/* ── Responsive ────────────────────────── */
+@media (max-width: 992px) {
+    .founder-container {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .founder-image,
+    .founder-text {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .founder-section {
+        padding: 40px 16px;
+    }
+    .founder-title {
+        font-size: 2.5rem;
+    }
+    .founder-intro {
+        font-size: 1rem;
+    }
+
+    .founder-bio {
+        font-size: 1rem;
+    }
+}
+
+/* ── Static 4‑thumb Preview ── */
+.static-thumbs .thumbs-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 6rem;
+
+}
+.static-thumbs .thumb img {
+    display: block;
+    width: 100%;
+    height: 500px;
+    border-radius: 4px;
+    transition: transform .3s ease;
+}
+.static-thumbs .thumb:hover img {
+    transform: scale(1.05);
+}
+
+/* Tablet: 2‑per‑row */
+@media (max-width: 768px) {
+    .static-thumbs .thumbs-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Phone: 1‑per‑row */
+@media (max-width: 480px) {
+    .static-thumbs .thumbs-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .thumb img{
+        height: auto;
+    }
+
+
+}
+
+
+.hidden { display: none !important; }
+
+/* ── MODAL OVERLAY ───────────────────────── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;                            /* top/right/bottom/left = 0 */
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* ── MODAL BOX ──────────────────────────── */
+.modal-content {
+    background: #fff;
+    border-radius: 8px;
+    max-width: 1000px;
+    width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    position: relative;
+    padding: 24px;
+}
+
+/* ── CLOSE BUTTON ───────────────────────── */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ── CONTENT STYLING ────────────────────── */
+.modal-img {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+.modal-title {
+    margin: 0 0 8px;
+    font-family: 'Georgia', serif;
+    color: #2f432b;
+    font-size: 1.75rem;
+}
+.modal-date {
+    margin: 0 0 16px;
+    color: #777;
+    font-size: 0.9rem;
+}
+.modal-description {
+    line-height: 1.6;
+    color: #444;
+}
+
+
+/* ── MODAL FLEX LAYOUT ─────────────────── */
+.modal-content .modal-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+
+}
+
+/* left: image, right: info */
+.modal-left {
+    flex: 1 1 40%;
+}
+.modal-right {
+    flex: 1 1 55%;
+    overflow-y: auto;
+}
+
+/* small tweaks */
+.modal-meta {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+.modal-excerpt {
+    font-style: italic;
+    margin-bottom: 12px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.modal-description {
+    line-height: 1.4;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 10px;
+
+}
+/* ── TABLET & BELOW (≤768px) ───────────── */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    .modal-title {
+        font-size: 1.5rem;
+    }
+    .modal-content .modal-body {
+        flex-direction: column;
+    }
+    .modal-left,
+    .modal-right {
+        flex: 1 1 100%;
+    }
+    .modal-left {
+        margin-bottom: 16px;
+    }
+    .modal-close {
+        top: 8px;
+        right: 8px;
+        font-size: 1.25rem;
+    }
+}
+/* ── PHONE SMALL (≤480px) “maxing out” the modal so it never spills offscreen ───────── */
+@media (max-width: 480px) {
+
+    .modal-content {
+        width: 50% !important;         /* fill screen width */
+        max-width: 100% !important;
+        height: auto !important;        /* fill screen height */
+        max-height: 100% !important;
+        margin: 0;                      /* remove default centering margins */
+        padding: 12px;                  /* a little breathing room */
+        border-radius: 0;               /* square corners fit exactly */
+        box-sizing: border-box;
+    }
+
+    .modal-close {
+        top: 6px;
+        right: 6px;
+    }
+
+    .modal-body {
+        flex-direction: column;         /* stack image above text */
+        gap: 12px;
+        height: 100%;                   /* let children flow within full height */
+    }
+
+    .modal-left,
+    .modal-right {
+        flex: none;                     /* don’t try to share flex space */
+        width: 100%;                    /* each takes full width */
+        overflow-y: auto;               /* scroll if content too tall */
+    }
+
+    .modal-img {
+        max-height: 40vh;               /* keep the image from dominating */
+        object-fit: cover;              /* crop nicely */
+        border-radius: 4px;
+    }
+
+    .modal-right {
+        padding-bottom: 16px;           /* room for scrolling text */
+    }
+
+    .modal-title {
+        font-size: 1.25rem;
+        margin-bottom: 4px;
+    }
+
+    .modal-meta,
+    .modal-date,
+    .modal-excerpt,
+    .modal-description {
+        font-size: 0.85rem;
+    }
+}
+
+
+.blogs-section {
+    padding:80px;
+
+    background-color: white;
+}
+.blogs-section .section-title {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 2.25rem;
+    color: #ffffff;
+    margin-bottom: 48px;
+}
+
+/* grid: 2 columns on desktop, 1 on mobile */
+.blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(460px, 1fr));
+    gap: 70px;
+}
+
+/* each post card */
+.post-card {
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform .2s, box-shadow .2s;
+}
+.post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+/* link spans full card */
+.post-link {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* image styling */
+
+.post-image {
+    position: relative;
+    width: 100%;
+    max-width: 588px;
+    margin: 0 auto;
+    overflow: hidden;
+    /* 350/588 = 59.52% */
+    padding-top: 59.52%;
+}
+
+.post-image img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* body text */
+.post-body {
+    padding: 24px;
+    flex: 1;
+}
+.post-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+    color: #2f432b;
+}
+.post-excerpt {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    margin: 0;
+}
+
+/* “View All Posts” button */
+.btn-all-posts {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 0.6rem 1.4rem;
+    border: 2px solid #2f432b;
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+    color: #2f432b;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+.btn-all-posts:hover {
+    background: #2f432b;
+    color: #fff;
+}
+
+/* ── CATEGORY FILTER BAR ─────────────────── */
+.blog-categories {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    margin-bottom: 40px;
+}
+.category-list {
+    display: inline-flex;
+    list-style: none;
+    gap: 32px;
+    padding: 0;
+    margin: 0;
+}
+.category-label{
+    color: #2f432b;
+    font-family: 'Georgia', serif;
+
+
+}
+.category-list li {
+    margin: 0;
+}
+.category-list a {
+    font-family: 'Georgia', serif;
+    color: #2f432b;
+    text-decoration: none;
+    padding-bottom: 4px;
+    opacity: .7;
+    transition: opacity .2s, border-color .2s;
+}
+.category-list a.active,
+.category-list a:hover {
+    opacity: 1;
+    border-bottom: 2px solid #2f432b;
+}
+
+/* ── RESPONSIVE BREAKPOINTS ──────────────── */
+/* Tablet and below: single‐column posts & wrap filter */
+@media (max-width: 992px) {
+    .blogs-grid {
+        grid-template-columns: 1fr;
+    }
+    .category-list {
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+    }
+}
+/* Phone small: tighten padding */
+@media (max-width: 576px) {
+    .blogs-section {
+        padding: 40px 16px;
+    }
+    .section-title {
+        font-size: 1.75rem;
+    }
+}

@@ -1,0 +1,123 @@
+/* ===========================
+   Free Guide Section
+   =========================== */
+.free-guide {
+    background-color: var(--green);
+    color: #fff;
+    padding: 4rem 1rem;
+}
+
+.free-guide .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: var(--gap);
+    align-items: center;
+}
+
+.free-guide h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.75rem;
+    margin-bottom: 1rem;
+}
+
+.free-guide .lead {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.feature-list li {
+    position: relative;
+    padding-left: 1.5em;
+    margin-bottom: 0.75em;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+}
+
+.feature-list li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--cream);
+    font-size: 1rem;
+}
+
+.btn-download {
+    display: inline-block;
+    background-color: var(--cream);
+    color: var(--green);
+    padding: 0.75rem 1.75rem;
+    border-radius: 30px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-download:hover {
+    background-color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Guide cover image styling */
+.guide-image img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;      /* smaller on desktop */
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   Mobile Responsive Tweaks
+   =========================== */
+@media (max-width: 768px) {
+    .free-guide {
+        padding: 3rem 1rem;
+    }
+
+    .free-guide .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    /* pull image above text */
+    .guide-image {
+        order: -1;
+        margin-bottom: 1.5rem;
+    }
+
+    .free-guide h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .free-guide .lead {
+        font-size: 1.125rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-list li {
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .guide-image img {
+        max-height: 200px;    /* even smaller on mobile */
+    }
+
+    .btn-download {
+        margin: 0 auto;       /* center the button */
+    }
+}

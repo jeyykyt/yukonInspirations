@@ -31,17 +31,17 @@
 
 
 {{-- Hero Section --}}
-<section class="hero hero-invest" style="background-image: url('{{ asset('images/investments/hero.jpg') }}');">
+<section class="hero hero-online" style="background-image: url('{{ asset('images/online/online-hero.jpg') }}');">
     <div class="hero-content reveal">
         <h1 class="hero-title reveal">ONLINE COURSES</h1>
         <p class="hero-subtitle reveal">LEARN WITH PURPOSE. GROW WITH GUIDANCE</p>
 {{--        <a href="{{ route('free-guide') }}" class="hero-button reveal">GET FREE RESOURCES</a>--}}
-        <h1 class="hero-title reveal" style="font-style:italic">COMING SOON!</h1>
+        <h1 class="hero-subtitle reveal" style="font-style:italic">COMING SOON!</h1>
 
     </div>
 </section>
 
-@include('layouts.mentoring.mentoring-content')
+
 
 
 {{--@include('layouts.footer')--}}

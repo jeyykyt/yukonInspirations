@@ -1,13 +1,14 @@
 <p>Hi {{ $full_name }},</p>
-<p>Thanks for your mentoring request. Here’s what we received:</p>
+
+<p>Thank you for your Mini Session request! Here’s what we received:</p>
 <ul>
-    <li><strong>Mentoring Type:</strong> {{ $mentoring_type_label }}</li>
-    <li><strong>Preferred Date & Time:</strong> {{ $date }} {{ $time }}</li>
-    <li><strong>Phone:</strong> {{ $phone }}</li>
-    <li><strong>Email:</strong> {{ $email }}</li>
+    <li><strong>Email:</strong> {{ $user_email }}</li>
+    <li><strong>Adults (names & relationship to you):</strong> {{ $people }}</li>
+    <li><strong>Children (names & ages):</strong> {{ $kids_ages }}</li>
 </ul>
 
-<p><strong>Your learning goals:</strong></p>
-<p>{!! nl2br(e($learning_goals)) !!}</p>
+<p><strong>Your Session Notes / Preferences:</strong></p>
+<p>{!! nl2br(e($notes)) !!}</p>
 
-<p>We’ll be in touch shortly.<br>— {{ config('mail.from.name') }}</p>
+
+<p>We’ll be in touch shortly to confirm your booking.<br>— {{ config('mail.from.name') }}</p>

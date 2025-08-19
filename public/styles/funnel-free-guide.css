@@ -1,0 +1,460 @@
+/* full-width hero image */
+.hero-free-guide-image {
+    width: 100%;
+    height: 65vh;                   /* adjust to taste */
+    background-size: cover;
+    background-position:center 33%;
+}
+
+.hero-booking {
+    /* horizontal   vertical */
+    background-position: center 15% ;
+}
+
+.hero-portrait {
+    /* horizontal   vertical */
+    background-position:55% 15% !important;
+}
+
+
+.hero-booking-mentoring {
+    /* horizontal   vertical */
+    background-position: center 30% ;
+}
+
+/* white content block under the image */
+.hero-free-guide-content {
+    background-color: #ffffff;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+/* copy over from before */
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.75rem;
+    margin-bottom: 1rem;
+    color: #4b5a45;                 /* your greenish text color */
+    font-weight: 500;
+}
+
+.hero-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    color: #4b5a45;
+    opacity: 0.8;
+    font-weight: 700;
+}
+
+/* button style—outline in your brand green */
+.btn-outline-green {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #4b5a45;
+    color: #4b5a45;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-green:hover {
+    background: #4b5a45;
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/* GUIDE DETAILLSS*/
+
+
+.guide-details {
+    background-color: #4b5a45;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* white card inner wrapper */
+.guide-details-inner {
+    background: #ffffff;
+    width: 100%;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* section headings */
+.guide-title,
+.guide-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    color: #a18e75;
+    margin: 0.5rem 0 1rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.guide-title {
+    font-size: 2.25rem;
+}
+
+.guide-subtitle {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* body text & list items */
+.guide-text,
+.guide-list li {
+    font-family: 'Lato', sans-serif;
+    color: #4b5a45;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    text-align: left;
+    padding: 0 70px;
+}
+.guide-list li {
+
+    padding: 0 100px;
+}
+/* bullet list */
+.guide-list {
+    list-style: disc inside;
+    padding: 0;
+    margin: 0 0 2rem;
+}
+
+/* outline button (reuse from hero or adjust as needed) */
+.btn-outline-green {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #2b361c;
+    color: #2b361c;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-green:hover {
+    background: #2b361c;
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/* ── Founder Section ───────────────────── */
+.founder-section-free {
+    padding: 80px 16px;
+    background-color: white;
+    margin-top: 0;
+}
+
+.founder-container-free {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap; /* allow stacking */
+}
+
+.founder-image-free {
+    flex: 1 1 40%;
+}
+
+.founder-image-free img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.founder-text-free {
+    flex: 1 1 55%;
+}
+
+.founder-title-free {
+    font-family:'Cormorant Garamond',serif;
+    font-style: italic;
+    font-size: 4rem;
+    color: #4b5a45;
+    margin-bottom: 16px;
+}
+
+.founder-intro-free {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #4b5a45;
+    margin-bottom: 24px;
+
+}
+
+.founder-bio-free {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #4b5a45;
+    margin-bottom: 16px;
+}
+
+/* ── Responsive ────────────────────────── */
+@media (max-width: 992px) {
+    .founder-container-free {
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 0;
+    }
+    .founder-image-free,
+    .founder-text-free {
+        flex: 1 1 100%;
+    }
+
+    /*.hero-portrait {*/
+    /*    !* horizontal   vertical *!*/
+    /*    background-position: 20% 65% ;*/
+    /*}*/
+
+}
+
+@media (max-width: 576px) {
+    .founder-section-free {
+        padding: 4px 16px;
+        margin-top: 0;
+    }
+    .founder-title-free {
+        font-size: 2.5rem;
+    }
+    .founder-intro-free {
+        font-size: 1rem;
+    }
+
+    .founder-bio-free {
+        font-size: 1rem;
+    }
+}
+
+
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal.hidden {
+    display: none;
+}
+
+/* make sure content never overflows the viewport */
+.modal-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    color: #0a0a0a;
+}
+
+/* typography */
+.modal-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #4b5a45;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* close button */
+.close-btn {
+    color: #0a0a0a;
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* form fields */
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-control {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* submit button (add a helper class if you don’t have one) */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #4b5a45;
+    background: #fff;
+    color: #4b5a45;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* error messages */
+.error {
+    color: #c00;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+
+/*────────────────────────────────────────*/
+
+/* Collapse the fixed 100vh and give extra bottom-space */
+@media (max-width: 992px) {
+    .guide-details {
+        height: auto;           /* let it expand */
+        padding: 2rem 1rem; /* extra bottom padding */
+    }
+    .guide-details-inner {
+        margin-bottom: 2rem;    /* keep space before founder section */
+    }
+}
+
+/* Even tighter on small phones */
+@media (max-width: 576px) {
+    .guide-details {
+        padding: 1.5rem 0.5rem ;
+        height: auto ;
+    }
+
+    .founder-section-free {
+        margin-top: 2rem;       /* push founder down further */
+        padding: 40px 16px;
+    }
+
+    .guide-title,
+    .guide-subtitle {
+        font-family: 'Cormorant Garamond', serif;
+        color: #a18e75;
+        margin: 0.5rem 0 1rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .guide-title {
+        font-size: 1.6rem;
+    }
+
+    .guide-subtitle {
+        font-size: 1.4rem;
+        margin-top: 1rem;
+    }
+
+    /* body text & list items */
+    .guide-text,
+    .guide-list li {
+
+        font-size:0.9rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        text-align: left;
+        padding: 0 10px;
+    }
+    .guide-list li {
+
+        line-height: 1;
+    }
+
+    .hero-free-guide-image {
+        width: 100%;
+        height: 50vh;                   /* adjust to taste */
+        background-size: cover;
+        background-position:center 20%;
+    }
+
+    /* copy over from before */
+    .hero-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.7rem;
+        margin-bottom: 1rem;
+        color: #4b5a45;                 /* your greenish text color */
+        font-weight: 500;
+    }
+
+    .hero-subtitle {
+        font-family: 'Lato', sans-serif;
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+        color: #4b5a45;
+        opacity: 0.8;
+        font-weight: 700;
+    }
+
+    /* button style—outline in your brand green */
+    .btn-outline-green {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid #4b5a45;
+        color: #4b5a45;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        transition: background 0.3s ease, color 0.3s ease;
+        font-size: 0.7rem;
+    }
+}
+@media (max-width: 600px) {
+    .modal-content {
+        width: 100%;
+        padding: 1rem;
+    }
+    .modal-content h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .close-btn {
+        top: 6px;
+        right: 8px;
+        font-size: 1.25rem;
+    }
+    .form-control {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+    .submit-btn {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        width: 300px !important;
+        padding: 1rem;
+        border-radius: 6px;
+        max-width: none;
+        max-height: calc(100vh - 2rem);
+    }
+    .modal-content h2 {
+        font-size: 1rem;
+    }
+    .close-btn {
+        top: 0.25rem;
+        right: 0.25rem;
+        font-size: 1.25rem;
+    }
+}

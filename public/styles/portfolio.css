@@ -1,0 +1,215 @@
+/* 1) full‑width green background */
+
+.portfolio-section {
+    background-color: #a28f70;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* 3) inner cards */
+.portfolio-card-2{
+    padding: 50px 0;
+    display: flex;
+    background-color: #54654f;
+    overflow: visible;
+    width: 100%;
+    height: auto;
+}
+.portfolio-card-1{
+    padding: 50px 0;
+    display: flex;
+    background-color: #a28f70;
+    overflow: visible;
+}
+
+.portfolio-card-3 {
+    background-color: #8c7b63;
+
+    margin: 50px;
+    padding: 50px;
+    display: flex;
+    overflow: visible;
+}
+
+/* 4) left‑half image */
+.portfolio-image-1 {
+    flex: 1;
+    margin-left: -100px;
+}
+
+.portfolio-image-3 {
+    flex: 1;
+    margin-right: -250px;
+}
+
+.portfolio-image-2{
+    flex: 1;
+}
+.portfolio-image-1 img,
+.portfolio-image-2 img{
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: 90% 40%;
+}
+
+.portfolio-image-3 img {
+    display: block;
+    width: 80%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 50px;
+}
+/* 5) right‑half text */
+.portfolio-content-1,
+.portfolio-content-2,
+.portfolio-content-3 {
+    flex: 0.66;
+    padding: 2rem;
+    color: #faf3e8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.portfolio-text-1,
+.portfolio-text-2,
+.portfolio-text-3 {
+    font-size: 3rem;
+    line-height: 1.3;
+    margin: 0 2rem ;
+}
+
+.portfolio-text-2{
+    text-align: right;
+    margin: 0;
+
+}
+
+/* make the <a> fill the card and hide overflow */
+.portfolio-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+/* lift+shadow on hover */
+.portfolio-card-link:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* position arrows inside the content area */
+.portfolio-content-1,
+.portfolio-content-2 {
+    position: relative;
+}
+
+.portfolio-arrow {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity .3s ease, transform .3s ease;
+    color: #fff; /* or whatever contrasts */
+}
+
+/* fade-in and slide arrow into place */
+.portfolio-card-link:hover .portfolio-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+
+/* Tablet (up to 768px) */
+@media (max-width: 768px) {
+    /* give the section a bit of breathing room */
+    .portfolio-section {
+        padding: 2rem 1rem;
+    }
+
+    /* stack each card vertically and center */
+    .portfolio-card-1,
+    .portfolio-card-2,
+    .portfolio-card-3 {
+        flex-direction: column;
+        align-items: center;
+        margin: 2rem 0;
+    }
+
+    /* reset your negative margins and make images full‑width */
+    .portfolio-image-1,
+    .portfolio-image-2,
+    .portfolio-image-3 {
+        margin: 0;
+        width: 100%;
+    }
+
+    .portfolio-image-1 img,
+    .portfolio-image-2 img,
+    .portfolio-image-3 img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    .portfolio-image-3 img {
+        max-height: 350px;
+    }
+
+    /* make the text blocks full‑width and center the text */
+    .portfolio-content-1,
+    .portfolio-content-2,
+    .portfolio-content-3 {
+        flex: none;
+        width: 100%;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    /* scale down your headings/text */
+    .portfolio-text-1,
+    .portfolio-text-2,
+    .portfolio-text-3 {
+        font-size: 2rem;
+        line-height: 1.3;
+        margin: 0;
+    }
+
+    .portfolio-text-1{
+        text-align: left;
+    }
+}
+
+/* Mobile (up to 480px) */
+@media (max-width: 480px) {
+
+    /* slightly tighter padding on very small screens */
+    .portfolio-section {
+        padding: 1rem 0.5rem;
+    }
+
+    /* shrink title if you’re using one */
+    .portfolio-title {
+        font-size: 12px;
+    }
+
+    /* shrink the text blocks more for readability */
+    .portfolio-text-1,
+    .portfolio-text-2,
+    .portfolio-text-3 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+
+    .portfolio-image-3 img {
+        max-height: 200px;
+    }
+
+}

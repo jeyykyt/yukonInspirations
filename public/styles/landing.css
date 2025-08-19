@@ -69,13 +69,14 @@ body {
     align-items: center;
     height: 100%;
     padding: 5px 0; /* Creates vertical space for the image */
+    margin-left: -60px;
+
 }
 
 .logo img {
     max-height: 100%; /* Image will fill the padded space */
     width: auto;
     transition: max-height 0.4s ease;
-    margin-left: -60px;
 
 }
 
@@ -427,6 +428,7 @@ body {
 @media (max-width: 768px) {
     .header-inner { padding: 0 1.5rem; }
     .logo img { max-height: 55px; } /* Slightly smaller logo on mobile */
+    .logo { margin-left: -40px; }
 
     /* --- Mobile Navigation --- */
     .nav-toggle { display: flex; }
