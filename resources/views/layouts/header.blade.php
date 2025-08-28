@@ -18,7 +18,7 @@
                     <a href="{{ route('portfolio.CaI') }}" class="reveal">COUPLES &amp; INDIVIDUALS</a>
                 </div>
             </li>
-            <li><a href="{{ route('investments') }}" class="reveal">INVESTMENT</a></li>
+            <li><a href="{{ route('collections') }}" class="reveal">COLLECTIONS</a></li>
             <li><a href="{{ route('blogs.index') }}" class="reveal">STORIES</a></li>
             <li class="dropdown" >
                 <a href="{{ route('for-photographers') }}" class="reveal">FOR PHOTOGRAPHERS</a>

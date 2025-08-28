@@ -1,0 +1,120 @@
+/* public/styles/blog-individual.css */
+
+/* meta + chips */
+.post-meta-mini{color:#64748b;font-size:.9rem;margin-top:.5rem}
+.seo-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem auto 0}
+.seo-chips .chip{font-size:.8rem;padding:.25rem .5rem;border-radius:999px;background:#eef2f7;color:#334155}
+
+/* ---------- Story (rich HTML from TinyMCE) ---------- */
+.prose p{margin:0 0 1rem}
+.prose h2{font-size:1.6rem;margin:2rem 0 .75rem;line-height:1.25}
+.prose h3{font-size:1.35rem;margin:1.5rem 0 .5rem;line-height:1.3}
+.prose h4{font-size:1.15rem;margin:1.25rem 0 .5rem}
+.prose ul,.prose ol{margin:0 0 1rem;padding-left:1.25rem}
+.prose blockquote{margin:1rem 0;padding-left:.75rem;border-left:4px solid #e2e8f0;color:#475569}
+.prose a{color:#335d7a;text-decoration:underline}
+.prose::after{content:"";display:block;clear:both} /* clear floats at end of story */
+
+/* ---------- FIRST image floated inside story ---------- */
+.image-wrap--float{
+    float:left;
+    width: clamp(420px, 55%, 720px);   /* min 420px, prefer 55% of content, cap at 720px */
+    margin: .25rem 1.25rem 1rem 0;    /* a touch more space on the right */
+    border-radius:12px;
+    overflow:hidden;
+}
+.image-wrap--float img{display:block;width:100%;height:auto}
+
+/* generic in-story image spacing when not floated */
+.blog-section-indi .image-wrap{margin:1.25rem 1.25rem 1.25rem 0}
+.blog-section-indi .image-wrap img{display:block;width:100%;height:auto}
+
+.hero-blog-indi{
+    padding: 0 5.5rem;
+}
+/* stop floating on smaller screens */
+@media (max-width: 900px){
+    .image-wrap--float{
+        float:none;
+        width:100%;
+        margin:1rem 0;
+    }
+}
+
+/* ---------- Masonry gallery (desktop/tablet) ---------- */
+.grid{
+    position:relative;
+    margin:1.25rem auto;     /* centers container */
+    max-width:1400px;
+    padding:0 12px;
+    clear:both;              /* ensure gallery starts below floated image */
+}
+.grid-sizer,.grid-item{width:320px}
+.gutter-sizer{width:16px}
+
+@media (max-width:1400px){ .grid-sizer,.grid-item{width:300px} }
+@media (max-width:1200px){ .grid-sizer,.grid-item{width:280px} }
+@media (max-width: 900px){ .grid-sizer,.grid-item{width:260px} }
+
+.grid-item{
+    margin-bottom:16px;
+    overflow:hidden;
+    background:#f8fafc;
+}
+.grid-item img{display:block;width:100%;height:auto}
+.grid-item figcaption{font-size:.9rem;color:#475569;padding:.5rem .75rem}
+
+/* ---------- Mobile fallback (disable Masonry) ---------- */
+@media (max-width:640px){
+    .grid{padding:0 8px;max-width:600px}
+    .masonry-css{column-count:1;column-gap:0}
+    .masonry-css .grid-item{
+        position:static !important;
+        width:100% !important;
+        transform:none !important;
+        margin:0 0 16px;
+    }
+    .grid-sizer,.gutter-sizer{display:none}
+
+    .hero-blog-indi{
+        padding: 0 2rem;
+    }
+}
+
+
+.hero-blog-indi{
+    position:relative;
+    min-height:var(--hero-h-desktop);
+    background-image:var(--bg-desktop);
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-position:var(--pos-x) var(--pos-y);
+}
+.hero-blog-indi::before{
+    content:"";
+    position:absolute; inset:0;
+    background: rgba(0,0,0,var(--overlay));
+}
+/*.hero-blog-indi .hero-content{*/
+/*    position:relative; z-index:1;*/
+/*    display:flex; flex-direction:column;*/
+/*    gap:.5rem; height:100%;*/
+/*    padding: clamp(1rem, 4vw, 4rem);*/
+/*}*/
+
+/* Horizontal alignment */
+.hero-blog-indi .hero-content.align-x-left   { align-items:flex-start;  text-align:left;  }
+.hero-blog-indi .hero-content.align-x-center { align-items:center;      text-align:center;}
+.hero-blog-indi .hero-content.align-x-right  { align-items:flex-end;    text-align:right; }
+
+/* Vertical alignment */
+.hero-blog-indi .hero-content.align-y-top    { justify-content:flex-start; }
+.hero-blog-indi .hero-content.align-y-middle { justify-content:center;     }
+.hero-blog-indi .hero-content.align-y-bottom { justify-content:flex-end;   }
+
+@media (max-width: 640px){
+    .hero-blog-indi{
+        min-height:var(--hero-h-mobile);
+        background-image:var(--bg-mobile);
+    }
+}

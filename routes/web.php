@@ -91,8 +91,8 @@ Route::view('/portfolio/couplesAndIndividuals', 'layouts.portfolio.portfolio_cou
     ->name('portfolio.CaI');
 
 
-Route::view('/investments', 'investments')
-    ->name('investments');
+Route::view('/collections', 'investments')
+    ->name('collections');
 
 //Route::view('/contacts', 'contacts')
 //    ->name('contacts');

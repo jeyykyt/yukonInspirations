@@ -29,6 +29,22 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+
+    <style>
+        .pixieset-embed { position:relative; background:#f7f5f1; padding:0; border-radius:8px; overflow:hidden; color:#4b5a45; }
+        .pixieset-embed iframe { display:block; width:100%; height:1500px; }
+        .embed-fallback { text-align:center; padding:12px; font-size:0.95rem; }
+        .embed-fallback .btn-open { display:inline-block; text-decoration:none; }
+
+        .embed-fallback .btn-open:hover,
+        .embed-fallback .btn-open:focus-visible {
+            cursor:pointer !important;
+            text-decoration:underline !important;
+        }
+
+        @media (max-width:640px){ .pixieset-embed iframe { height:100vh; } }
+    </style>
+
 </head>
 <body>
 
@@ -36,12 +52,12 @@
 @include('layouts.header')
 
 {{-- OFF-SCREEN: pre-render the funnel’s remote embed into this hidden DIV --}}
-<div id="si_form_31922820" style="display:none; visibility:hidden;">
-    <script
-        id="form-script-tag-19760982"
-        src="https://yukoninspirations.systeme.io/public/remote/page/31922820a29824c630edb8416703a357f511b8d9.js"
-    ></script>
-</div>
+{{--<div id="si_form_31922820" style="display:none; visibility:hidden;">--}}
+{{--    <script--}}
+{{--        id="form-script-tag-19760982"--}}
+{{--        src="https://yukoninspirations.systeme.io/public/remote/page/31922820a29824c630edb8416703a357f511b8d9.js"--}}
+{{--    ></script>--}}
+{{--</div>--}}
 
 {{-- Hero Section --}}
 <section
@@ -53,17 +69,36 @@
         <h1 class="hero-title reveal">Let’s Plan Your Portrait Session Together.</h1>
         <p class="hero-subtitle reveal" style="font-weight: 500; margin-bottom: 5rem">
             Schedule your complimentary 30-minute Style Session below — whether you need help choosing outfits,
-            <br> refining your vision, or just want to chat about ideas, we’re here to support you every step of the way.   </p>
+            <br> refining your vision, or just want to chat about ideas, we’re here to support you every step of the way.
+        </p>
 
+        <a        href="https://yukoninspirations.pixieset.com/booking/mini-session-style-session"
+                  target="_blank" rel="noopener"
+                  class="hero-button style-button reveal" >BOOK YOUR STYLE SESSION NOW</a>
     </div>
 </section>
 
-<section id="calendly-section" class="calendly-section">
-    <h3 class="calendly-heading">Choose a Time That Fits Your Summer Schedule.</h3>
-    <div class="calendly-inline-widget"
-         data-url="https://calendly.com/yukoninspirations/mini-session-promotion"
-         style="min-width:320px; height:700px"></div>
-</section>
+{{--<section id="calendly-section" class="calendly-section">--}}
+{{--    <h3 class="calendly-heading">Choose a Time That Fits Your Summer Schedule.</h3>--}}
+
+{{--    <div class="pixieset-embed">--}}
+{{--        <iframe--}}
+{{--            src="https://yukoninspirations.pixieset.com/booking/mini-session-style-session"--}}
+{{--            width="100%"--}}
+{{--            height="820"--}}
+{{--            style="border:0;"--}}
+{{--            loading="lazy"--}}
+{{--            referrerpolicy="no-referrer-when-downgrade"--}}
+{{--            allowfullscreen--}}
+{{--        ></iframe>--}}
+
+{{--        <div class="embed-fallback">--}}
+{{--            If the scheduler doesn’t load, open it here:--}}
+{{--            <a class="btn-open" href="https://yukoninspirations.pixieset.com/booking/mini-session-style-session" target="_blank" rel="noopener">Open Pixieset Booking</a>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+{{--</section>--}}
+
 
 
 <section class="founder-section">

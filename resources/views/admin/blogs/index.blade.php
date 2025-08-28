@@ -37,6 +37,10 @@
             font-weight: 500;
             font-size: .85em;
         }
+        /* tiny visibility flag */
+        .vis-flag{display:inline-block;width:1.25em;text-align:center;font-weight:700;}
+        .vis-true{color:#16a34a;}   /* green */
+        .vis-false{color:#b91c1c;}  /* red  */
     </style>
 @endpush
 
@@ -89,6 +93,7 @@
                         <th>{!! sortLink('Title','title',$qs,$currentSort,$currentDir) !!}</th>
                         <th>Category</th>
                         <th>Status</th>
+                        <th class="text-center" style="width:6%;">Visible</th>
                         <th style="width:15%;">{!! sortLink('Published','published_at',$qs,$currentSort,$currentDir) !!}</th>
                         <th class="text-end" style="width:15%;">Actions</th>
                     </tr>
@@ -102,8 +107,8 @@
                                 @if($blog->category)
                                     @php $c = $categoryColors[$blog->category->id] ?? 'var(--yukon-accent)'; @endphp
                                     <span class="badge badge-cat" style="background-color: {{$c}};">
-                        {{$blog->category->name}}
-                      </span>
+                                        {{$blog->category->name}}
+                                    </span>
                                 @else — @endif
                             </td>
                             <td>
@@ -113,6 +118,14 @@
                                     <span class="badge badge-unpub">Draft</span>
                                 @endif
                             </td>
+
+                            {{-- NEW tiny visible column --}}
+                            <td class="text-center">
+                                {!! $blog->visible
+                                    ? '<span class="vis-flag vis-true" title="Visible" aria-label="Visible">✓</span>'
+                                    : '<span class="vis-flag vis-false" title="Hidden" aria-label="Hidden">✗</span>' !!}
+                            </td>
+
                             <td>{{optional($blog->published_at)->toDateString() ?? '—'}}</td>
                             <td class="text-end">
                                 <a href="{{route('admin.blogs.edit',$blog)}}" class="btn btn-sm btn-outline-secondary me-1">
@@ -127,7 +140,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-4 text-muted">No posts found.</td>
+                            <td colspan="7" class="text-center py-4 text-muted">No posts found.</td>
                         </tr>
                     @endforelse
                     </tbody>

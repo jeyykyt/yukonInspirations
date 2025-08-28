@@ -27,21 +27,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-
         html { scroll-behavior: smooth; }
-        #before-book { scroll-margin-top: 80px; } /* adjust to your header height */
+        #before-book { scroll-margin-top: 80px; }
 
-        .booking-flow { position:relative; overflow:hidden; width:100%; background-color: #eee9e2;}
-        .booking-flow > .flow-slide {
-            /* changed from position:absolute to relative  */
-            position:relative;
-            top:0; left:0; width:100%;
-            transition:transform .45s ease;
-        }
+        .booking-flow { position:relative; overflow:hidden; width:100%; background-color:#eee9e2; }
+        .booking-flow > .flow-slide { position:relative; top:0; left:0; width:100%; transition:transform .45s ease; }
         .flow-hidden { display:none; }
         .slide-left  { transform: translateX(-100%); }
-        .slide-reset { transform: translateX(0%); }
+        .slide-reset { transform: translateX(0%); }  /* ← close this brace */
+
+        .pixieset-embed { position:relative; background:#f7f5f1; padding:0; border-radius:8px; overflow:hidden; color:#4b5a45; }
+        .pixieset-embed iframe { display:block; width:100%; height:1500px; }
+        .embed-fallback { text-align:center; padding:12px; font-size:0.95rem; }
+        .embed-fallback .btn-open { display:inline-block; text-decoration:none; }
+
+        .embed-fallback .btn-open:hover,
+        .embed-fallback .btn-open:focus-visible {
+            cursor:pointer !important;
+            text-decoration:underline !important;
+        }
+
+        @media (max-width:640px){ .pixieset-embed iframe { height:100vh; } }
     </style>
+
 
 </head>
 <body>
@@ -52,9 +60,11 @@
 {{-- Hero Section --}}
 <section class="hero mini-section " style="background-image: url('{{ asset('images/portfolio/family/14.jpg') }}');">
     <div class="hero-content hero-mini reveal">
-        <h1 class="hero-title reveal">Summer Mini Sessions in Whitehorse – Aug 15 to 30</h1>
+        <h1 class="hero-title reveal">Summer Mini Sessions in Whitehorse – Aug 25 to Sept 9th</h1>
         <p class="hero-subtitle reveal"> Gorgeous portraits, quick & easy sessions, and stunning memories for your family.</p>
-        <a href="#before-book" class="hero-button reveal">Book Your Mini Session Now</a>
+{{--        <a href="#before-book" class="hero-button reveal">Book Your Mini Session Now</a>--}}
+        <a  href="https://yukoninspirations.pixieset.com/booking/fall-mini-session"
+            target="_blank" rel="noopener" class="hero-button reveal">Book Your Mini Session Now</a>
     </div>
 </section>
 
@@ -65,7 +75,7 @@
             <h2>What You’ll Love About Your Mini Session</h2>
             <p><em>From the moment you book to the moment you hold your photos, every detail is designed to make your portrait experience effortless, beautiful, and unforgettable.</em></p>
             <p class="note">
-                Session Dates: <strong>August 15–30</strong> — choose from morning golden hour (8:00–9:30 AM) or evening golden hour (6:30–8:30 PM) for the most flattering light and beautiful backdrops.
+                Session Dates: <strong>August 25– September 9th</strong> — choose from morning golden hour (8:00–9:30 AM) or evening golden hour (5:30–8:30 PM) for the most flattering light and beautiful backdrops.
             </p>
         </div>
 
@@ -153,102 +163,102 @@
     </ul>
 </section>
 
-<section class="before-book-section reveal" id="before-book">
-    <h3 class="reveal">Before You Book:</h3>
-    <p class="reveal">Please review and agree to our Mini Session Policies to ensure<br>
-        your session runs smoothly from start to finish.</p>
 
-    <a view class="view-policies-btn reveal">VIEW POLICIES</a>
+
+
+{{--<section id="pixieset-section" class="calendly-section">--}}
+{{--    <h3 id="before-book" class="calendly-heading">Choose a Time That Fits Your Summer Schedule.</h3>--}}
+
+{{--    <div class="booking-cta">--}}
+{{--        <div class="booking-cta__card">--}}
+{{--            <h4 class="booking-cta__title">Ready to reserve your spot?</h4>--}}
+{{--            <p class="booking-cta__desc">--}}
+{{--                Pick a date and time that works best for you. Booking takes less than a minute.--}}
+{{--            </p>--}}
+
+{{--            <a--}}
+{{--                class="booking-cta__btn"--}}
+{{--                href="https://yukoninspirations.pixieset.com/booking/fall-mini-session"--}}
+{{--                target="_blank" rel="noopener"--}}
+{{--            >--}}
+{{--                Book Your Mini Session Now--}}
+{{--            </a>--}}
+
+{{--            <p class="booking-cta__alt">--}}
+{{--                Already booked your mini-session?--}}
+{{--                <a href="https://www.yukoninspirations.com/style-session" target="_blank" rel="noopener">--}}
+{{--                    Schedule your complimentary Style Session--}}
+{{--                </a>--}}
+{{--            </p>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+{{--</section>--}}
+
+
+<section id="before-book" class="booked-hero">
+    <img class="img8" src="{{ asset('images/portfolio/family/12.jpg') }}" alt="">
+    <div class="booked-content mini-h1">
+        <h1 class="reveal">READY TO RESERVE YOUR SPOT?</h1>
+        <a        href="https://yukoninspirations.pixieset.com/booking/fall-mini-session"
+                  target="_blank" rel="noopener"
+           class="hero-button reveal">BOOK YOUR MINI SESSION NOW</a>
+
+        <p class="booking-cta__alt reveal">
+            Already booked your mini-session?
+            <a class="reveal" href="https://www.yukoninspirations.com/style-session" target="_blank" rel="noopener">
+                Schedule your complimentary Style Session
+            </a>
+        </p>
+    </div>
 </section>
 
-<!-- Policies Modal -->
-<div id="policies-modal" class="modal">
-    <div class="modal-content">
-        <h3>Yukon Inspirations Photography — Booking Policies</h3>
-        <p class="subtitle">
-            We are so excited to create beautiful images for you! Please take a moment to review our booking policies before securing your session. By booking, you acknowledge and agree to the following terms:
-        </p>
-        <ol class="policy-list">
-            <li><strong>Booking & Payment</strong>
-                <ul>
-                    <li>Full payment is required at the time of booking to secure your spot.</li>
-                    <li>Your session is not confirmed until payment is received.</li>
-                </ul>
-            </li>
-            <li><strong>Photographer Cancellation</strong>
-                <ul>
-                    <li>If the photographer must cancel for any reason, you may choose to:<br>
-                        Rebook for another available date, or Receive a full refund.</li>
-                </ul>
-            </li>
-            <li><strong>Client Cancellation</strong>
-                <ul>
-                    <li>7 or more days before the session: Full refund.</li>
-                    <li>Up to 24 hours before the session: 50% refund.</li>
-                    <li>Less than 24 hours before the session: Refund is at the sole discretion of the photographer.</li>
-                </ul>
-            </li>
-            <li><strong>Illness or Unforeseen Circumstances</strong>
-                <ul>
-                    <li>If you are ill or otherwise unable to attend, we will reschedule your session one time at no additional cost.</li>
-                    <li>If a second rescheduling is required, a $100 rescheduling fee will apply.</li>
-                </ul>
-            </li>
-            <li><strong>Image Selection & Delivery</strong>
-                <ul>
-                    <li>You will receive 8 fully edited images from your session.</li>
-                    <li>Images are hand-selected by the photographer to ensure the highest artistic and technical quality.</li>
-                    <li>Clients do not select their own images.</li>
-                </ul>
-            </li>
-        </ol>
-
-        <div style="margin-top:1.5rem;">
-            <input type="checkbox" id="agree-checkbox">
-            <label for="agree-checkbox">I have read and agree to the Mini Session Policies.</label>
-            <p id="policy-error" style="color:#c00;font-size:.85rem;display:none;margin-top:.25rem;font-style:italic">
-                Please agree to the policies before continuing.
-            </p>
-        </div>
-
-        <button id="continue-btn" class="modal-close-btn">
-            I AGREE & CONTINUE TO BOOKING FORM
-        </button>
-    </div>
-</div>
-
-{{-- Booking Flow (Calendly + Payment) --}}
-{{-- Calendly wrapper --}}
-<div id="booking-flow-cal" class="booking-flow flow-hidden">
-    <section id="calendly-section" class="calendly-section">
-        <h3 class="calendly-heading">Choose a Time That Fits Your Summer Schedule.</h3>
-        <div class="calendly-inline-widget"
-             data-url="https://calendly.com/yukoninspirations/mini-session-promotion"
-             style="min-width:320px; height:700px"></div>
-        <button id="next-btn" class="btn-submit" style="margin-top:1rem;">Next →</button>
-    </section>
-</div>
-
-{{-- Payment wrapper (separate) --}}
-<div id="booking-flow-pay" class="booking-flow flow-hidden">
-    <section id="payment-section">
-        @if(app()->environment('local'))
-            <button class="btn-submit" id="fake-payment-btn">Proceed (Test)</button>
-        @else
-            <iframe src="https://yukoninspirations.systeme.io/minisessionbooking-8016216e"
-                    style="border:none;width:100%;height:1200px"></iframe>
-        @endif
-        <button id="back-btn" class="btn-submit" style="margin-top:1rem;">← Back</button>
-    </section>
-</div>
-
 @include('layouts.footer')
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
-<style>
-    /* simple show/hide */
-    .flow-hidden { display: none; }
-</style>
+<script>
+    (function () {
+        // fix: your section id has a trailing space in the markup — remove it.
+        const pixi = document.getElementById('pixieset-section') || document.querySelector('#pixieset-section ');
+        const confirmBlock = document.getElementById('custom-confirmation');
+        const params = new URLSearchParams(location.search);
+
+        if (params.get('confirmed') === '1') {
+            if (pixi) pixi.style.display = 'none';
+            if (confirmBlock) {
+                confirmBlock.style.display = 'block';
+                confirmBlock.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    })();
+</script>
+
+<script>
+    (function () {
+        const frame  = document.getElementById('pixieset-booking');
+        const helper = document.getElementById('pixieset-helper');
+        if (!frame || !helper) return;
+
+        // 1) If the embed is slow to become interactive, show helper
+        const LONG_LOAD_MS = 4000;
+        let loaded = false;
+        const slowTimer = setTimeout(() => { if (!loaded) helper.hidden = false; }, LONG_LOAD_MS);
+
+        frame.addEventListener('load', () => {
+            loaded = true;
+            clearTimeout(slowTimer);
+            // Note: even after 'load', some browsers will still block cookies later in the flow.
+            // The helper stays available if it was already shown.
+        });
+
+        // 2) Proactively show helper for browsers that typically block 3rd-party cookies in iframes
+        const ua = navigator.userAgent;
+        const isSafari  = /^((?!chrome|android).)*safari/i.test(ua);
+        const isFirefox = /firefox/i.test(ua);
+        if (isSafari || isFirefox) helper.hidden = false;
+
+        // (Optional) If you want the helper visible on mobile only:
+        // if (window.matchMedia('(max-width: 768px)').matches) helper.hidden = false;
+    })();
+</script>
 
 <script>
     // ---- elements used before booking starts ----

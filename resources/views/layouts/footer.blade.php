@@ -17,7 +17,7 @@
                 </ul>
             </li>
 
-            <li><a class="reveal" href="{{ route('investments') }}">Investment</a></li>
+            <li><a class="reveal" href="{{ route('collections') }}">Collections</a></li>
             <li><a class="reveal" href="{{ route('blogs.index') }}">Stories</a></li>
             <li  class="footer-dropdown">
                 <a class="reveal" href="{{ route('for-photographers') }}">For Photographers</a>

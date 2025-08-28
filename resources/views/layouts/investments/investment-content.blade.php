@@ -1,6 +1,6 @@
 <section id="investment" class="investment-section">
     <div class="investment-container">
-        <h2 class="investment-title reveal">The Experience &amp; Investment</h2>
+        <h2 class="investment-title reveal">The Experience &amp; Collections</h2>
 
         <p class="reveal">Whether you’re visiting the Yukon for the first time or have called it home for generations, a portrait session with us is a chance to preserve something truly meaningful. We offer a guided, luxury experience that captures the beauty of your story against the stunning backdrop of the North.</p>
 

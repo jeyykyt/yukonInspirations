@@ -7,39 +7,67 @@
     <div class="container">
 
         <div class="blogs-grid">
-            @foreach($blogs as $blog)
+            @foreach ($blogs as $blog)
                 @php
-                    // prepare the JSON payload
-                    $plain       = strip_tags($blog->description);
-                    $excerptText = $blog->excerpt ?: Str::limit($plain, 150);
-                    $payload     = [
-                        'id'          => $blog->id,
-                        'image'       => asset($blog->image_path),
-                        'title'       => $blog->title,
-                        'name'        => $blog->name      ?? '',
-                        'location'    => $blog->location  ?? '',
-                        'category'    => $blog->category->name
-                                           ?? 'Uncategorized',
-                        'published'   => optional($blog->published_at)
-                                           ->toDateString(),
-                        'excerpt'     => $excerptText,
-                        'description' => $plain,
-                    ];
+                    // Prefer rich excerpt; fall back to description; then clean it for the card
+                    $raw = $blog->excerpt ?: $blog->description ?: '';
+
+                    // strip all HTML and collapse whitespace
+                    $plain = trim(preg_replace('/\s+/', ' ', strip_tags($raw)));
+
+                    // decode HTML entities so &rsquo; -> ’, etc.
+                    $plain = html_entity_decode($plain, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+                    // final teaser
+                    $excerptText = Str::limit($plain, 250);
+
+                    // hero alt text
+                    $heroAlt = $blog->hero_alt ?: $blog->title;
+
+                    // optional chips from your helper
+                    $chips = method_exists($blog, 'allSeoKeywords')
+                        ? array_slice($blog->allSeoKeywords() ?? [], 0, 4)
+                        : [];
                 @endphp
 
                 <article class="post-card reveal">
                     <a href="{{ route('blogs.show', $blog->slug) }}" class="post-link">
 
                         <figure class="post-image reveal">
-                            <img src="{{ asset($blog->image_path) }}"
-                                 alt="{{ $blog->title }}">
+                            <img src="{{ asset($blog->image_path) }}" alt="{{ $heroAlt }}">
                         </figure>
 
                         <div class="post-body reveal">
+
+                            {{-- Category / Date / Name • Location --}}
+                            <div class="post-meta">
+                                <span class="post-cat">{{ optional($blog->category)->name ?? 'Uncategorized' }}</span>
+
+                                @if ($blog->published_at)
+                                    <span class="post-dot">•</span>
+                                    <time datetime="{{ $blog->published_at->toDateString() }}">
+                                        {{ $blog->published_at->format('M j, Y') }}
+                                    </time>
+                                @endif
+
+                                @if ($blog->name || $blog->location)
+                                    <span class="post-dot">•</span>
+                                    <span class="post-byline">
+                                        {{ $blog->name }}@if($blog->name && $blog->location) — @endif{{ $blog->location }}
+                                    </span>
+                                @endif
+                            </div>
+
                             <h3 class="post-title reveal">{{ $blog->title }}</h3>
-                            <p class="post-excerpt reveal">
-                                {{ Str::limit($excerptText, 500) }}
-                            </p>
+                            <p class="post-excerpt reveal">{{ $excerptText }}</p>
+
+{{--                            @if (!empty($chips))--}}
+{{--                                <ul class="post-chips">--}}
+{{--                                    @foreach ($chips as $chip)--}}
+{{--                                        <li class="chip">{{ $chip }}</li>--}}
+{{--                                    @endforeach--}}
+{{--                                </ul>--}}
+{{--                            @endif--}}
                         </div>
                     </a>
                 </article>
@@ -47,13 +75,10 @@
         </div>
 
         <div class="text-center mt-6 reveal">
-            <a href="{{ route('blogs.index') }}" class="btn-all-posts">
-                View All Posts
-            </a>
+            <a href="{{ route('blogs.index') }}" class="btn-all-posts">View All Posts</a>
         </div>
     </div>
 </section>
-
 
 
 
